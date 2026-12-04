@@ -46,6 +46,7 @@ On macOS:
 - Xcode Command Line Tools installed
 - Developer ID certificate added to your Keychain
 - `notarytool` authenticated with App Store Connect
+- Sparkle EdDSA private key in your login Keychain (for auto-updates, see below)
 
 ### Build and sign app on Windows
 1. Build java app executing `mvn install`
@@ -55,4 +56,13 @@ On macOS:
 ### Build, sign and notarise app on macOS
 1. Build java app executing `mvn install`
 2. In [build-macos.sh](tools/build-macos.sh) set `TEAM_ID` and `KEYCHAIN_PROFILE`
-3. Run: [build-macos.sh](tools/build-macos.sh)
+3. Run: `tools/build-macos.sh <version>` (e.g. `tools/build-macos.sh 3.1.0`)
+4. Upload `thesis_checker_app/build/macos/dist/thesis_checker.dmg` and `appcast.xml` to the `v<version>` GitHub release
+
+The macOS app updates itself with [Sparkle](https://sparkle-project.org): it checks
+`releases/latest/download/appcast.xml` daily and offers "Check for Updates…" in the app menu.
+Updates are signed with an EdDSA key. The public key is `SPARKLE_PUBLIC_ED_KEY` in
+[AppInfo.xcconfig](thesis_checker_app/macos/Runner/Configs/AppInfo.xcconfig). The private key lives in the
+Keychain of whoever builds releases. To move it to another Mac, export it with
+`thesis_checker_app/build/macos/SourcePackages/artifacts/sparkle/Sparkle/bin/generate_keys -x sparkle_key` (available after any `flutter build macos`) and import it with `generate_keys -f sparkle_key`.
+Never commit the private key, and never lose it: without it, installed apps cannot be updated.
