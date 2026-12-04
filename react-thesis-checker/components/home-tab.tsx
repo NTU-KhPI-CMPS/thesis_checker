@@ -5,7 +5,7 @@ import { DownloadsSection } from "@/components/downloads-section"
 const developers = [
   { name: "Несміян Світлана", role: "" },
   { name: "Марюхна Дмитро", role: "" },
-  { name: "Бородін Марія Анатоліївна", role: "" },
+  { name: "Бородін Марія", role: "" },
 ]
 
 const screenshots = [
@@ -15,6 +15,22 @@ const screenshots = [
 export function HomeTab() {
   return (
     <div className="space-y-10">
+      <section>
+        <div className="mb-3 flex items-center gap-2">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
+            <Info className="size-4" aria-hidden="true" />
+          </span>
+          <h2 className="text-lg font-bold">Опис</h2>
+        </div>
+        <p className="leading-relaxed text-muted-foreground">
+          Thesis Checker - це застосунок для автоматичної перевірки форматування дипломних та
+          курсових робіт. Він аналізує .docx документ і знаходить невідповідності вимогам оформлення,
+          заощаджуючи час на ручну вичитку.
+        </p>
+      </section>
+
+      <DownloadsSection />
+
       <section>
         <div className="mb-4 flex items-center gap-2">
           <span className="flex size-8 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
@@ -32,20 +48,6 @@ export function HomeTab() {
             </figure>
           ))}
         </div>
-      </section>
-
-      <section>
-        <div className="mb-3 flex items-center gap-2">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
-            <Info className="size-4" aria-hidden="true" />
-          </span>
-          <h2 className="text-lg font-bold">Опис</h2>
-        </div>
-        <p className="leading-relaxed text-muted-foreground">
-          Thesis Checker - це застосунок для автоматичної перевірки форматування дипломних та
-          курсових робіт. Він аналізує .docx документ і знаходить невідповідності вимогам оформлення,
-          заощаджуючи час на ручну вичитку.
-        </p>
       </section>
 
       <section>
@@ -84,9 +86,6 @@ export function HomeTab() {
           ))}
         </div>
       </section>
-
-      <DownloadsSection />
-
     </div>
   )
 }

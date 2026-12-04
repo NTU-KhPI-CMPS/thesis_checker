@@ -1,15 +1,6 @@
-"use client"
+import { FileSearch } from "lucide-react"
 
-import { FileSearch, Moon, Sun } from "lucide-react"
-import { Button } from "@/components/ui/button"
-
-export function AppHeader({
-  theme,
-  onToggleTheme,
-}: {
-  theme: "light" | "dark"
-  onToggleTheme: () => void
-}) {
+export function AppHeader() {
   return (
     <header className="flex items-center justify-between border-b border-border px-6 py-4">
       <div className="flex items-center gap-3">
@@ -18,20 +9,6 @@ export function AppHeader({
         </span>
         <span className="text-lg font-bold tracking-tight">Thesis checker</span>
       </div>
-
-      <Button
-        variant="outline"
-        size="sm"
-        onClick={onToggleTheme}
-        className="gap-2 rounded-full"
-      >
-        {theme === "light" ? (
-          <Sun className="size-4 text-amber-500" aria-hidden="true" />
-        ) : (
-          <Moon className="size-4 text-indigo-300" aria-hidden="true" />
-        )}
-        {theme === "light" ? "Світла" : "Темна"}
-      </Button>
     </header>
   )
 }

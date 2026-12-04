@@ -4,13 +4,11 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Home, Lightbulb, Bookmark } from "lucide-react"
+import { Home } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const tabs = [
   { href: "/", label: "Головна", icon: Home },
-  { href: "/tips", label: "Підказки", icon: Lightbulb },
-  { href: "/saved-tips", label: "Збережені підказки", icon: Bookmark },
 ]
 
 export function TabNav() {
