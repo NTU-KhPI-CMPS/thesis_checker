@@ -60,6 +60,12 @@ __v0_runtime_loader.js
 __v0_devtools.tsx
 __v0_jsx-dev-runtime.ts
 
+# Static export output
+/react-thesis-checker/out/
+
+# Local
+/reference/
+
 # Common ignores
 node_modules
 .next/
