@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { FileText, Info, Users, ImageIcon, UserRound } from "lucide-react"
 import { DownloadsSection } from "@/components/downloads-section"
+import { asset } from "@/lib/asset"
 
 const developers = [
   { name: "Несміян Світлана", role: "" },
@@ -9,7 +10,7 @@ const developers = [
 ]
 
 const screenshots = [
-  { src: "/screenshots/home-screen.png", caption: "Головний екран - завантаження документа" },
+  { src: asset("/screenshots/home-screen.png"), caption: "Головний екран - завантаження документа" },
 ]
 
 export function HomeTab() {

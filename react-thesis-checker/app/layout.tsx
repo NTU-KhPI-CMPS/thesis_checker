@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
+import { asset } from '@/lib/asset'
 
 export const metadata: Metadata = {
   title: 'Thesis Checker',
@@ -8,19 +9,19 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: '/icon-light-32x32.png',
+        url: asset('/icon-light-32x32.png'),
         media: '(prefers-color-scheme: light)',
       },
       {
-        url: '/icon-dark-32x32.png',
+        url: asset('/icon-dark-32x32.png'),
         media: '(prefers-color-scheme: dark)',
       },
       {
-        url: '/icon.svg',
+        url: asset('/icon.svg'),
         type: 'image/svg+xml',
       },
     ],
-    apple: '/web_icon.png',
+    apple: asset('/web_icon.png'),
   },
 }
 
