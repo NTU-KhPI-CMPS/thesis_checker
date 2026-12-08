@@ -1,6 +1,16 @@
 #!/bin/bash
+# Usage: tools/build-macos.sh <version>   (e.g. 3.1.0; the release must be tagged v<version>)
+# Produces build/macos/dist/thesis_checker.dmg and appcast.xml; upload both to the GitHub release.
 
-TEAM_ID="CGBRB86RM7"
+VERSION="$1"
+if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    echo "Usage: $0 <major.minor.patch>"
+    exit 1
+fi
+
+REPO_URL="https://github.com/NTU-KhPI-CMPS/thesis_checker"
+
+TEAM_ID="JLF95L7BQ2"
 KEYCHAIN_PROFILE="notarytool-password"
 
 APP_NAME="Thesis Checker"
@@ -13,19 +23,25 @@ ARCHIVE_PATH="build/macos/Archive/Runner.xcarchive"
 EXPORT_PATH="build/macos/ExportedApp"
 PLIST_PATH="build/macos/ExportOptions.plist"
 DMG_STAGING="build/macos/DMGStaging"
-DMG_OUTPUT="build/macos/${APP_NAME}.dmg"
+DIST_DIR="build/macos/dist"
+DMG_OUTPUT="${DIST_DIR}/thesis_checker.dmg"
+APPCAST_OUTPUT="${DIST_DIR}/appcast.xml"
+# Swift packages are resolved here by `flutter build macos` (it uses build/macos as derived data)
+SOURCE_PACKAGES="build/macos/SourcePackages"
+SPARKLE_BIN="${SOURCE_PACKAGES}/artifacts/sparkle/Sparkle/bin"
 
 set -e
-cd ../thesis_checker_app
+cd "$(dirname "$0")/../thesis_checker_app"
 
 echo "🚀 Step 1: Running Flutter build..."
-flutter build macos --release
+flutter build macos --release --build-name "$VERSION" --build-number "$VERSION"
 
 echo "📦 Step 2: Running Xcode archive..."
 xcodebuild -workspace "$WORKSPACE" \
            -scheme "$SCHEME" \
            -configuration "$CONFIGURATION" \
            -archivePath "$ARCHIVE_PATH" \
+           -clonedSourcePackagesDirPath "$SOURCE_PACKAGES" \
            -quiet \
            archive
 
@@ -64,7 +80,8 @@ rm -rf "$DMG_STAGING"
 mkdir -p "$DMG_STAGING"
 cp -R "$APP_BUNDLE" "$DMG_STAGING/"
 
-rm -f "$DMG_OUTPUT"
+rm -rf "$DIST_DIR"
+mkdir -p "$DIST_DIR"
 
 create-dmg \
   --volname "$APP_NAME" \
@@ -84,4 +101,29 @@ xcrun notarytool submit "$DMG_OUTPUT" \
 echo "📎 Step 6: Stapling the Notarization Ticket..."
 xcrun stapler staple "$DMG_OUTPUT"
 
-echo "🎉 Success! Ready to distribute DMG located at: $DMG_OUTPUT"
+echo "✍️  Step 7: Signing the update and generating appcast..."
+# Uses the EdDSA private key stored in the login keychain by generate_keys.
+SIGNATURE=$("$SPARKLE_BIN/sign_update" "$DMG_OUTPUT")
+PUB_DATE=$(LC_ALL=C date -u "+%a, %d %b %Y %H:%M:%S +0000")
+
+cat <<EOF > "$APPCAST_OUTPUT"
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>${APP_NAME}</title>
+    <item>
+      <title>Version ${VERSION}</title>
+      <link>${REPO_URL}/releases/tag/v${VERSION}</link>
+      <pubDate>${PUB_DATE}</pubDate>
+      <sparkle:version>${VERSION}</sparkle:version>
+      <sparkle:shortVersionString>${VERSION}</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+      <enclosure url="${REPO_URL}/releases/download/v${VERSION}/thesis_checker.dmg" ${SIGNATURE} type="application/octet-stream"/>
+    </item>
+  </channel>
+</rss>
+EOF
+
+echo "🎉 Success! Upload these to the v${VERSION} GitHub release:"
+echo "   $DMG_OUTPUT"
+echo "   $APPCAST_OUTPUT"

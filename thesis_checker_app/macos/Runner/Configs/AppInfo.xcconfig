@@ -12,3 +12,9 @@ PRODUCT_BUNDLE_IDENTIFIER = cmps.thesischecker
 
 // The copyright displayed in application information
 PRODUCT_COPYRIGHT = Copyright © 2026 Thesis Checker developers. All rights reserved.
+
+// Sparkle auto-update: appcast published as a GitHub release asset (see tools/build-macos.sh)
+SPARKLE_FEED_URL = https:/$()/github.com/NTU-KhPI-CMPS/thesis_checker/releases/latest/download/appcast.xml
+
+// EdDSA public key printed by Sparkle's `generate_keys` (build/macos/SourcePackages/artifacts/sparkle/Sparkle/bin) (private key stays in the login keychain)
+SPARKLE_PUBLIC_ED_KEY = BwnQ3lyD+Ld6YjZA3ZVreIKKEIZTLUNLg3gSiuYOZwo=
