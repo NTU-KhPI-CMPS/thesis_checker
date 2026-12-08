@@ -46,23 +46,17 @@ On macOS:
 - Xcode Command Line Tools installed
 - Developer ID certificate added to your Keychain
 - `notarytool` authenticated with App Store Connect
-- Sparkle EdDSA private key in your login Keychain (for auto-updates, see below)
+- Sparkle EdDSA private key in your login Keychain (see below)
 
-### Build and sign app on Windows
+### Build and sign
 1. Build java app executing `mvn install`
-2. In [signing.json](tools/signing.json) set `CodeSigningAccountName` and `CertificateProfileName`
-3. Run: [build_msix.ps1](tools/build_msix.ps1)
+2. Set the signing config: on Windows `CodeSigningAccountName` and `CertificateProfileName` in [signing.json](tools/signing.json), on macOS `TEAM_ID` and `KEYCHAIN_PROFILE` in [build-macos.sh](tools/build-macos.sh)
+3. Run `tools\build-windows.ps1 <version>` or `tools/build-macos.sh <version>` (e.g. `3.1.0`)
+4. Upload everything from `thesis_checker_app/build/dist` to the `v<version>` GitHub release
 
-### Build, sign and notarise app on macOS
-1. Build java app executing `mvn install`
-2. In [build-macos.sh](tools/build-macos.sh) set `TEAM_ID` and `KEYCHAIN_PROFILE`
-3. Run: `tools/build-macos.sh <version>` (e.g. `tools/build-macos.sh 3.1.0`)
-4. Upload `thesis_checker_app/build/macos/dist/thesis_checker.dmg` and `appcast.xml` to the `v<version>` GitHub release
-
-The macOS app updates itself with [Sparkle](https://sparkle-project.org): it checks
-`releases/latest/download/appcast.xml` daily and offers "Check for Updates…" in the app menu.
-Updates are signed with an EdDSA key. The public key is `SPARKLE_PUBLIC_ED_KEY` in
-[AppInfo.xcconfig](thesis_checker_app/macos/Runner/Configs/AppInfo.xcconfig). The private key lives in the
-Keychain of whoever builds releases. To move it to another Mac, export it with
-`thesis_checker_app/build/macos/SourcePackages/artifacts/sparkle/Sparkle/bin/generate_keys -x sparkle_key` (available after any `flutter build macos`) and import it with `generate_keys -f sparkle_key`.
-Never commit the private key, and never lose it: without it, installed apps cannot be updated.
+Both apps update themselves from the latest release: Windows via the `.appinstaller` file, macOS via
+[Sparkle](https://sparkle-project.org) and `appcast.xml`. Sparkle updates are signed with an EdDSA key whose
+public half is `SPARKLE_PUBLIC_ED_KEY` in [AppInfo.xcconfig](thesis_checker_app/macos/Runner/Configs/AppInfo.xcconfig).
+The private key lives only in the release builder's Keychain: move it with `generate_keys -x <file>` / `-f <file>`
+(in `thesis_checker_app/build/macos/SourcePackages/artifacts/sparkle/Sparkle/bin` after a macOS build).
+Never commit or lose it, or installed apps can't be updated.

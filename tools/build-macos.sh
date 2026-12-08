@@ -1,6 +1,7 @@
 #!/bin/bash
 # Usage: tools/build-macos.sh <version>   (e.g. 3.1.0; the release must be tagged v<version>)
-# Produces build/macos/dist/thesis_checker.dmg and appcast.xml; upload both to the GitHub release.
+# Builds, signs and notarises the app, then writes thesis_checker.dmg and appcast.xml
+# to thesis_checker_app/build/dist. Upload both to the v<version> GitHub release.
 
 VERSION="$1"
 if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
@@ -23,7 +24,7 @@ ARCHIVE_PATH="build/macos/Archive/Runner.xcarchive"
 EXPORT_PATH="build/macos/ExportedApp"
 PLIST_PATH="build/macos/ExportOptions.plist"
 DMG_STAGING="build/macos/DMGStaging"
-DIST_DIR="build/macos/dist"
+DIST_DIR="build/dist"
 DMG_OUTPUT="${DIST_DIR}/thesis_checker.dmg"
 APPCAST_OUTPUT="${DIST_DIR}/appcast.xml"
 # Swift packages are resolved here by `flutter build macos` (it uses build/macos as derived data)
@@ -125,5 +126,5 @@ cat <<EOF > "$APPCAST_OUTPUT"
 EOF
 
 echo "🎉 Success! Upload these to the v${VERSION} GitHub release:"
-echo "   $DMG_OUTPUT"
-echo "   $APPCAST_OUTPUT"
+echo "   thesis_checker_app/$DMG_OUTPUT"
+echo "   thesis_checker_app/$APPCAST_OUTPUT"
