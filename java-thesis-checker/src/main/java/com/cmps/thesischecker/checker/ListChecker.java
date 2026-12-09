@@ -89,11 +89,11 @@ public class ListChecker implements Checker {
                     continue;
                 }
 
-                if (BibliographyUtils.isBibliographyHeading(paragraphText)) {
+                if (BibliographyUtils.isBibliographyHeading(paragraph)) {
                     inBibliography = true;
                     continue;
                 }
-                if (inBibliography && BibliographyUtils.isOtherStructuralHeading(paragraphText)) {
+                if (inBibliography && BibliographyUtils.isOtherStructuralHeading(paragraph)) {
                     inBibliography = false;
                 }
 

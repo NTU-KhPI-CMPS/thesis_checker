@@ -2,6 +2,7 @@ package com.cmps.thesischecker.utils;
 
 import com.cmps.thesischecker.model.DocumentHeader;
 import com.cmps.thesischecker.requirements.RequirementsHolder;
+import org.apache.poi.xwpf.usermodel.XWPFParagraph;
 
 import java.util.Locale;
 
@@ -22,26 +23,42 @@ public final class BibliographyUtils {
     }
 
     /**
-     * @param paragraphText trimmed text of a paragraph
+     * @param paragraph paragraph to check
      * @return true if the paragraph is the bibliography heading
      */
-    public static boolean isBibliographyHeading(String paragraphText) {
-        return BIBLIOGRAPHY_TITLE.equals(normalizeHeading(paragraphText));
+    public static boolean isBibliographyHeading(XWPFParagraph paragraph) {
+        if (ParagraphUtils.paragraphIsUpperCase(paragraph)) {
+            String normalized = normalizeHeading(
+                    ParagraphUtils.getTrimmedText(paragraph).toUpperCase(Locale.ROOT)
+            );
+
+            return BIBLIOGRAPHY_TITLE.equals(normalized);
+        }
+
+        return false;
     }
 
     /**
-     * @param paragraphText trimmed text of a paragraph
+     * @param paragraph paragraph to check
      * @return true if the paragraph is a structural heading other than the bibliography,
      *         i.e. a heading that ends the bibliography section
      */
-    public static boolean isOtherStructuralHeading(String paragraphText) {
-        String normalized = normalizeHeading(paragraphText);
+    public static boolean isOtherStructuralHeading(XWPFParagraph paragraph) {
+        if (!ParagraphUtils.paragraphIsUpperCase(paragraph)) {
+            return false;
+        }
+
+        String normalized = normalizeHeading(
+                ParagraphUtils.getTrimmedText(paragraph).toUpperCase(Locale.ROOT)
+        );
+
         if (normalized.isEmpty() || BIBLIOGRAPHY_TITLE.equals(normalized)) {
             return false;
         }
 
         for (DocumentHeader header : RequirementsHolder.getOrderStructuredElements()) {
             String title = header.getTitle();
+
             if (APPENDIX_TITLE.equals(title)) {
                 if (normalized.equals(title) || normalized.startsWith(title + " ")) {
                     return true;
@@ -50,18 +67,23 @@ public final class BibliographyUtils {
                 return true;
             }
         }
+
         return false;
     }
 
     /**
-     * Strips a trailing period and returns the text only if it is fully upper case;
-     * otherwise returns an empty string (the paragraph cannot be a heading).
+     * Strips a trailing period and returns the normalized text.
+     *
+     * @param paragraphText trimmed text of a paragraph
+     * @return normalized paragraph text
      */
     private static String normalizeHeading(String paragraphText) {
         String text = paragraphText.trim();
+
         if (text.endsWith(".")) {
             text = text.substring(0, text.length() - 1).trim();
         }
-        return text.equals(text.toUpperCase(Locale.ROOT)) ? text : "";
+
+        return text;
     }
 }

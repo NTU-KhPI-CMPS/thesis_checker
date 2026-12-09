@@ -1,10 +1,16 @@
+
 package com.cmps.thesischecker.utils;
 
+import org.apache.poi.ooxml.util.POIXMLUnits;
 import org.apache.poi.xwpf.usermodel.XWPFParagraph;
-import org.openxmlformats.schemas.wordprocessingml.x2006.main.CTP;
-import org.openxmlformats.schemas.wordprocessingml.x2006.main.CTR;
+import org.apache.poi.xwpf.usermodel.XWPFStyle;
+import org.apache.poi.xwpf.usermodel.XWPFStyles;
+import org.openxmlformats.schemas.wordprocessingml.x2006.main.*;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 import java.util.regex.Pattern;
 
 public class ParagraphUtils {
@@ -81,7 +87,7 @@ public class ParagraphUtils {
      * list (looking at previous and next paragraphs) and returns its text.
      * If no non-blank paragraph is found, returns an empty string.
      *
-     * @param paragraph  the paragraph to get text from
+     * @param paragraph the paragraph to get text from
      * @param paragraphs the list of all paragraphs in document order
      * @return the paragraph text, or nearest non-blank paragraph text, or empty string
      */
@@ -115,5 +121,125 @@ public class ParagraphUtils {
         }
 
         return "There is no text in the document with the incorrectly formatted image.";
+    }
+
+    /**
+     * Checks whether a paragraph uses uppercase formatting.
+     *
+     * @param paragraph paragraph to check
+     * @return true if the paragraph text is uppercase or uppercase formatting is enabled
+     */
+    public static boolean paragraphIsUpperCase(XWPFParagraph paragraph) {
+        if (isBlank(paragraph)) {
+            return false;
+        }
+
+        String text = getTrimmedText(paragraph);
+
+        if (text.equals(text.toUpperCase(Locale.ROOT))) {
+            return true;
+        }
+
+        XWPFStyles styles = paragraph.getDocument().getStyles();
+
+        return isUpperCaseInParagraphStyles(paragraph, styles)
+                || isUpperCaseInDocumentDefaults(styles);
+    }
+
+    /**
+     * Checks whether uppercase formatting is enabled in the paragraph style hierarchy.
+     *
+     * @param paragraph paragraph whose style should be checked
+     * @param styles document styles
+     * @return true if uppercase formatting is enabled in the paragraph style or its parent styles
+     */
+    private static boolean isUpperCaseInParagraphStyles(
+            XWPFParagraph paragraph,
+            XWPFStyles styles) {
+
+        if (styles == null) {
+            return false;
+        }
+
+        return isUpperCaseInStyle(
+                styles,
+                paragraph.getStyleID(),
+                new HashSet<>()
+        );
+    }
+
+    /**
+     * Checks whether uppercase formatting is enabled in a style or its parent styles.
+     *
+     * @param styles document styles
+     * @param styleId current style identifier
+     * @param visited identifiers of already checked styles
+     * @return true if uppercase formatting is enabled in the style hierarchy
+     */
+    private static boolean isUpperCaseInStyle(
+            XWPFStyles styles,
+            String styleId,
+            Set<String> visited) {
+
+        if (styleId == null || !visited.add(styleId)) {
+            return false;
+        }
+
+        XWPFStyle style = styles.getStyle(styleId);
+
+        if (style == null) {
+            return false;
+        }
+
+        var ctStyle = style.getCTStyle();
+
+        if (ctStyle.isSetRPr() && isCapsEnabled(ctStyle.getRPr())) {
+            return true;
+        }
+
+        if (ctStyle.isSetBasedOn()) {
+            return isUpperCaseInStyle(
+                    styles,
+                    ctStyle.getBasedOn().getVal(),
+                    visited
+            );
+        }
+
+        return false;
+    }
+
+    /**
+     * Checks whether uppercase formatting is enabled in document defaults.
+     *
+     * @param styles document styles
+     * @return true if uppercase formatting is enabled in document defaults
+     */
+    private static boolean isUpperCaseInDocumentDefaults(XWPFStyles styles) {
+        if (styles == null) {
+            return false;
+        }
+
+        CTDocDefaults docDefaults = styles.getCtStyles().getDocDefaults();
+
+        if (docDefaults == null || !docDefaults.isSetRPrDefault()) {
+            return false;
+        }
+
+        CTRPr properties = docDefaults.getRPrDefault().getRPr();
+
+        return properties != null && isCapsEnabled(properties);
+    }
+
+    /**
+     * Checks whether caps or small caps formatting is enabled.
+     *
+     * @param properties run properties to check
+     * @return true if caps or small caps formatting is enabled
+     */
+    private static boolean isCapsEnabled(CTRPr properties) {
+        return (properties.sizeOfCapsArray() > 0
+                && POIXMLUnits.parseOnOff(properties.getCapsArray(0)))
+                || (properties.sizeOfSmallCapsArray() > 0
+                && POIXMLUnits.parseOnOff(properties.getSmallCapsArray(0)));
     }
 }
