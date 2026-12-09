@@ -97,4 +97,13 @@ public class StructuralElementCheckerTest extends BaseTest {
         // 1 missing element ("ВИСНОВКИ") + 1 wrong order + 1 "not on a new page" warning.
         assertEquals(3, result.size(), "Expected exactly 3 structural-element-location errors in the document");
     }
+
+    @Test
+    void check_notFound_additionalText_withHeaderText() {
+        // WHEN
+        List<FormatError> result = checker.check("src/test/resources/ignore_text_with_structural_element.docx");
+
+        // THEN
+        assertEquals(3, result.size(), "Expected exactly 3 structural-element-location errors in the document");
+    }
 }

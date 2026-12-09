@@ -14,6 +14,8 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Checks that the mandatory structural elements of the thesis
@@ -34,6 +36,7 @@ public class StructuralElementChecker implements Checker {
      * to handle prefix-based matching for appendix headings instead of requiring an exact string match.
      */
     private static final String APPENDIX_TITLE = "ДОДАТОК";
+    private final Pattern HEADING2_PATTERN = Pattern.compile("^\\d\\.\\d");
 
     /**
      * Returns the error category produced by this checker.
@@ -121,6 +124,11 @@ public class StructuralElementChecker implements Checker {
      */
     private DocumentHeader matchHeader(String text, List<DocumentHeader> expectedHeaders) {
         String cleanText = text.trim();
+        Matcher matcher = HEADING2_PATTERN.matcher(cleanText);
+
+        if (matcher.find()) {
+            return null;
+        }
 
         String textWithoutNumber = cleanText.replaceFirst("^\\s*\\d+([.\\s)]+\\d*)*[.\\s)]*", "").trim();
         String upperText = textWithoutNumber.toUpperCase(Locale.ROOT);
