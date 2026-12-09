@@ -154,29 +154,78 @@ public class ListCheckerTest extends BaseTest {
         List<FormatError> result = checker.check("src/test/resources/correct_bibliography_list.docx");
 
         // THEN
-        assertTrue(result.isEmpty(),
-                "Plain numbers in the bibliography and \"1)\" lists elsewhere must not produce errors.");
+        List<FormatError> warnings = result.stream()
+                .filter(error -> "warn_list_manual".equals(error.getId()))
+                .toList();
+
+        List<FormatError> errors = result.stream()
+                .filter(error -> "err_bibliography_marker".equals(error.getId()))
+                .toList();
+
+        assertEquals(2, warnings.size(), "Two manual formatting warnings are expected.");
+        assertTrue(errors.isEmpty(), "No bibliography marker errors are expected.");
     }
 
     @Test
-    @DisplayName("Should detect numbers with a period or bracket in the bibliography")
-    void check_incorrectBibliography_periodAndBracket() {
+    @DisplayName("Should detect incorrect and manually formatted bibliography markers")
+    void check_incorrectBibliography_manualAndAutomaticMarkers() {
+        // GIVEN
+        String filePath = "src/test/resources/incorrect_bibliography_list.docx";
+
         // WHEN
-        List<FormatError> result = checker.check("src/test/resources/incorrect_bibliography_list.docx");
+        List<FormatError> result = checker.check(filePath);
 
         // THEN
-        assertEquals(4, result.size(), "One error per distinct wrong marker (auto and manual) is expected.");
-        result.forEach(error -> {
-            assertEquals("err_bibliography_marker", error.getId());
+        List<FormatError> errors = result.stream()
+                .filter(error -> "err_bibliography_marker".equals(error.getId()))
+                .toList();
+
+        List<FormatError> warnings = result.stream()
+                .filter(error -> "warn_list_manual".equals(error.getId()))
+                .toList();
+
+        assertEquals(5, errors.size(), "Five bibliography marker errors are expected.");
+        assertEquals(3, warnings.size(), "Three manual formatting warnings are expected.");
+
+        errors.forEach(error -> {
             assertEquals(LIST_FORMATTING, error.getCategory());
             assertEquals("error", error.getSeverity());
             assertEquals(RequirementsHolder.getBibliographyMarkerFormat(), error.getExpected());
         });
 
-        assertBibliographyError(result, "Перше джерело, нумерація з крапкою.", "1.");
-        assertBibliographyError(result, "Третє джерело, нумерація з дужкою.", "1)");
-        assertBibliographyError(result, "1. Четверте джерело, номер з крапкою надруковано вручну.", "1.");
-        assertBibliographyError(result, "3) Шосте джерело, номер з дужкою надруковано вручну.", "1)");
+        warnings.forEach(warning -> {
+            assertEquals(LIST_FORMATTING, warning.getCategory());
+            assertEquals("warning", warning.getSeverity());
+        });
+
+        assertTrue(errors.stream().anyMatch(error ->
+                error.getParagraphText().contains("Перше джерело")
+                        && Set.of("1.").equals(error.getFound())));
+
+        assertTrue(errors.stream().anyMatch(error ->
+                error.getParagraphText().contains("Третє джерело")
+                        && Set.of("1)").equals(error.getFound())));
+
+        assertTrue(errors.stream().anyMatch(error ->
+                error.getParagraphText().contains("Четверте джерело")
+                        && Set.of("1.").equals(error.getFound())));
+
+        assertTrue(errors.stream().anyMatch(error ->
+                error.getParagraphText().contains("П’яте джерело")
+                        && Set.of("2.").equals(error.getFound())));
+
+        assertTrue(errors.stream().anyMatch(error ->
+                error.getParagraphText().contains("Шосте джерело")
+                        && Set.of("3)").equals(error.getFound())));
+
+        assertTrue(warnings.stream().anyMatch(warning ->
+                warning.getParagraphText().contains("Четверте джерело")));
+
+        assertTrue(warnings.stream().anyMatch(warning ->
+                warning.getParagraphText().contains("П’яте джерело")));
+
+        assertTrue(warnings.stream().anyMatch(warning ->
+                warning.getParagraphText().contains("Шосте джерело")));
     }
 
     @Test
@@ -203,13 +252,5 @@ public class ListCheckerTest extends BaseTest {
 
         // THEN
         assertTrue(result.isEmpty(), "п. 6.2.9: capitalised sentences may be numbered without a bracket.");
-    }
-
-    private static void assertBibliographyError(List<FormatError> errors, String paragraphText, String foundMarker) {
-        FormatError error = errors.stream()
-                .filter(fe -> Objects.equals(fe.getParagraphText(), paragraphText))
-                .findFirst()
-                .orElseThrow(() -> new AssertionError("No error for paragraph: " + paragraphText));
-        assertEquals(Set.of(foundMarker), error.getFound());
     }
 }

@@ -42,7 +42,11 @@ public class ListChecker implements Checker {
     );
 
     private static final Pattern BIBLIOGRAPHY_MANUAL_MARKER_PATTERN = Pattern.compile(
-            "^\\s*(\\d{1,3}[.)]|[-–—•*])(?!\\d)\\s*"
+            "^\\s*(\\d+(?:[.)]|(?=\\s|$))|[-–—•*])\\s*"
+    );
+
+    private static final Pattern BIBLIOGRAPHY_VALID_MARKER_PATTERN = Pattern.compile(
+            "^\\s*\\d+\\s+"
     );
 
     private static final Pattern PLACEHOLDER_DOT_PATTERN = Pattern.compile(".*%\\d+\\.$");
@@ -75,7 +79,9 @@ public class ListChecker implements Checker {
 
             Map<BigInteger, ListLevelState> stateByNumId = new HashMap<>();
             Set<String> reportedBibliographyMarkers = new HashSet<>();
+
             boolean inBibliography = false;
+
 
             for (XWPFParagraph paragraph : MainContentUtils.getMainContentParagraphs(doc)) {
                 String paragraphText = paragraph.getText().trim();
@@ -83,18 +89,31 @@ public class ListChecker implements Checker {
                     continue;
                 }
 
-                if (BibliographyUtils.isBibliographyHeading(paragraphText)) {
+                if (BibliographyUtils.isBibliographyHeading(paragraph)) {
                     inBibliography = true;
                     continue;
                 }
-                if (inBibliography && BibliographyUtils.isOtherStructuralHeading(paragraphText)) {
+                if (inBibliography && BibliographyUtils.isOtherStructuralHeading(paragraph)) {
                     inBibliography = false;
                 }
 
                 // The bibliography has its own marker rule: a plain number without brackets or periods.
                 if (inBibliography) {
-                    checkBibliographyParagraph(doc, paragraph, paragraphText,
-                            reportedBibliographyMarkers, allErrors);
+                    checkBibliographyManualList(
+                            paragraph,
+                            paragraphText,
+                            reportedBibliographyMarkers,
+                            allErrors
+                    );
+
+                    checkBibliographyParagraph(
+                            doc,
+                            paragraph,
+                            paragraphText,
+                            reportedBibliographyMarkers,
+                            allErrors
+                    );
+
                     continue;
                 }
 
@@ -152,32 +171,57 @@ public class ListChecker implements Checker {
     }
 
     /**
-     * Checks the numbering marker of a paragraph located in the bibliography section
-     * ("СПИСОК ДЖЕРЕЛ ІНФОРМАЦІЇ"). The only allowed marker is a plain number without
-     * brackets or periods ("1", "2", ...). Both Word auto-numbering and numbers typed by hand are checked.
-     * <p>
-     * The same violation is reported once (per numbering level for auto-numbering,
-     * per distinct typed marker for manual numbering), so one systematic mistake
-     * does not flood the report with an error per bibliography entry.
+     * Checks whether a bibliography list is manually formatted and reports
+     * warnings or errors for its marker format.
      *
-     * @param doc             the document, used to resolve numbering definitions
-     * @param paragraph       the bibliography paragraph to check
-     * @param paragraphText   trimmed text of the paragraph, used for error reporting
-     * @param reportedMarkers keys of violations that were already reported
-     * @param allErrors       list of errors to append to
+     * @param paragraph the paragraph to check
+     * @param paragraphText the paragraph text
+     * @param reportedMarkers the set of already reported marker types
+     * @param allErrors the list to which detected issues are added
      */
-    private void checkBibliographyParagraph(XWPFDocument doc, XWPFParagraph paragraph, String paragraphText,
-                                            Set<String> reportedMarkers, List<FormatError> allErrors) {
+    private void checkBibliographyManualList(
+            XWPFParagraph paragraph,
+            String paragraphText,
+            Set<String> reportedMarkers,
+            List<FormatError> allErrors) {
+
+        if (resolveListInfo(paragraph) != null) {
+            return;
+        }
+
+        Matcher matcher = BIBLIOGRAPHY_MANUAL_MARKER_PATTERN.matcher(paragraphText);
+
+        if (matcher.find()) {
+            String foundMarker = matcher.group(1);
+
+            allErrors.add(buildManualListWarning(paragraphText));
+
+            if (!BIBLIOGRAPHY_VALID_MARKER_PATTERN.matcher(paragraphText).find()
+                    && reportedMarkers.add("manual-marker:" + foundMarker)) {
+                allErrors.add(buildBibliographyMarkerError(paragraphText, foundMarker));
+            }
+        }
+    }
+
+    /**
+     * Checks the automatic numbering format of a bibliography paragraph.
+     *
+     * @param doc the Word document
+     * @param paragraph the paragraph to check
+     * @param paragraphText the paragraph's text
+     * @param reportedMarkers the set of already reported numbering markers
+     * @param allErrors the list of detected formatting errors
+     */
+    private void checkBibliographyParagraph(
+            XWPFDocument doc,
+            XWPFParagraph paragraph,
+            String paragraphText,
+            Set<String> reportedMarkers,
+            List<FormatError> allErrors) {
+
         ListInfo listInfo = resolveListInfo(paragraph);
 
         if (listInfo == null) {
-            Matcher matcher = BIBLIOGRAPHY_MANUAL_MARKER_PATTERN.matcher(paragraphText);
-            if (matcher.find()) {
-                String foundMarker = matcher.group(1).replaceFirst("^\\d+", "1");
-                if (reportedMarkers.add("manual:" + foundMarker)) {
-                    allErrors.add(buildBibliographyMarkerError(paragraphText, foundMarker));
-                }
-            }
             return;
         }
 
@@ -188,7 +232,10 @@ public class ListChecker implements Checker {
 
         for (MarkerDefinition marker : markers) {
             if (!marker.isPlainNumber()) {
-                allErrors.add(buildBibliographyMarkerError(paragraphText, buildDisplayedMarker(marker)));
+                allErrors.add(buildBibliographyMarkerError(
+                        paragraphText,
+                        buildDisplayedMarker(marker)
+                ));
                 return;
             }
         }
