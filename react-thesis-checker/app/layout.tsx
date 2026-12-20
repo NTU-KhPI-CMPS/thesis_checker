@@ -1,6 +1,29 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { asset } from '@/lib/asset'
+import { ThemeProvider } from '@/components/theme-provider'
+
+const themeInitScript = `(function() {
+  try {
+    var key = "thesis-checker-theme";
+    var raw = localStorage.getItem(key);
+    var stored = "system";
+    if (raw === "system" || raw === "light" || raw === "dark") {
+      stored = raw;
+    }
+    var theme = stored;
+    if (theme === "system") {
+      theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    var html = document.documentElement;
+    html.style.colorScheme = theme;
+    if (theme === "dark") {
+      html.classList.add("dark");
+    } else {
+      html.classList.remove("dark");
+    }
+  } catch (e) {}
+})();`
 
 export const metadata: Metadata = {
   title: 'Thesis Checker',
@@ -39,9 +62,12 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="uk" className="bg-background">
+    <html lang="uk" className="bg-background" suppressHydrationWarning>
+      <head>
+        <script id="theme-init" data-next-head dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="antialiased">
-        {children}
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   )

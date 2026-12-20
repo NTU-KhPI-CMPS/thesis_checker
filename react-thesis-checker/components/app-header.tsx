@@ -1,4 +1,5 @@
 import { FileSearch } from "lucide-react"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 export function AppHeader() {
   return (
@@ -9,6 +10,7 @@ export function AppHeader() {
         </span>
         <span className="text-brand-title tracking-tight">Thesis checker</span>
       </div>
+      <ThemeToggle />
     </header>
   )
 }
