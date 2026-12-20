@@ -1,5 +1,8 @@
+"use client"
+
 import Link from "next/link"
 import { BookOpen, Download, ExternalLink, Laptop, Monitor } from "lucide-react"
+import { useLanguage } from "@/components/language-provider"
 
 const WINDOWS_URL =
   "https://github.com/NTU-KhPI-CMPS/thesis_checker/releases/latest/download/thesis_checker.msix"
@@ -21,13 +24,15 @@ const iconBoxPrimary = "flex size-12 shrink-0 items-center justify-center rounde
 const iconBoxSecondary = "flex size-12 shrink-0 items-center justify-center rounded-xl bg-muted"
 
 export function DownloadsSection() {
+  const { t } = useLanguage()
+
   return (
     <section>
       <div className="mb-4 flex items-center gap-2">
         <span className="flex size-8 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
           <Download className="size-4" aria-hidden="true" />
         </span>
-        <h2 className="text-section-title">Завантаження</h2>
+        <h2 className="text-section-title">{t.downloads.title}</h2>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
         <Link
@@ -40,8 +45,8 @@ export function DownloadsSection() {
             <Monitor className="size-6" aria-hidden="true" />
           </span>
           <div className="flex-1">
-            <p className="text-button-title">Завантажити для Windows</p>
-            <p className="text-caption text-white/80">Інсталятор (.msix)</p>
+            <p className="text-button-title">{t.downloads.windows}</p>
+            <p className="text-caption text-white/80">{t.downloads.windowsSub}</p>
           </div>
           <ExternalLink className="size-5 shrink-0" aria-hidden="true" />
         </Link>
@@ -55,8 +60,8 @@ export function DownloadsSection() {
             <Laptop className="size-6" aria-hidden="true" />
           </span>
           <div className="flex-1">
-            <p className="text-button-title">Завантажити для macOS</p>
-            <p className="text-caption text-white/80">Образ диска (.dmg)</p>
+            <p className="text-button-title">{t.downloads.macos}</p>
+            <p className="text-caption text-white/80">{t.downloads.macosSub}</p>
           </div>
           <ExternalLink className="size-5 shrink-0" aria-hidden="true" />
         </Link>
@@ -71,8 +76,8 @@ export function DownloadsSection() {
           <BookOpen className="size-6 text-foreground" aria-hidden="true" />
         </span>
         <div className="flex-1">
-          <p className="text-button-title">Завантажити інструкцію</p>
-          <p className="text-caption text-muted-foreground">Короткий посібник користувача (.pdf)</p>
+          <p className="text-button-title">{t.downloads.instruction}</p>
+          <p className="text-caption text-muted-foreground">{t.downloads.instructionSub}</p>
         </div>
         <ExternalLink className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
       </Link>

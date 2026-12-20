@@ -1,5 +1,8 @@
+"use client"
+
 import { FileSearch } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { LanguageSwitcher } from "@/components/language-switcher"
 
 export function AppHeader() {
   return (
@@ -10,7 +13,10 @@ export function AppHeader() {
         </span>
         <span className="text-brand-title tracking-tight">Thesis checker</span>
       </div>
-      <ThemeToggle />
+      <div className="flex flex-wrap items-center gap-3">
+        <ThemeToggle />
+        <LanguageSwitcher />
+      </div>
     </header>
   )
 }
