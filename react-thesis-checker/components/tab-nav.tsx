@@ -1,21 +1,21 @@
 "use client"
 
-"use client"
-
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Home } from "lucide-react"
 import { cn } from "@/lib/utils"
-
-const tabs = [
-  { href: "/", label: "Головна", icon: Home },
-]
+import { useLanguage } from "@/components/language-provider"
 
 export function TabNav() {
+  const { t } = useLanguage()
   const pathname = usePathname()
 
+  const tabs = [
+    { href: "/", label: t.nav.home, icon: Home },
+  ]
+
   return (
-    <nav className="flex justify-center gap-1 border-b border-border px-4" aria-label="Розділи">
+    <nav className="flex justify-center gap-1 border-b border-border px-4" aria-label={t.nav.sections}>
       {tabs.map(({ href, label, icon: Icon }) => {
         const isActive = pathname === href
         return (

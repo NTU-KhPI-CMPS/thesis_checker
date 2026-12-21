@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { asset } from '@/lib/asset'
+import { uk } from '@/lib/i18n/uk'
+import { LanguageProvider } from '@/components/language-provider'
 import { ThemeProvider } from '@/components/theme-provider'
 
 const themeInitScript = `(function() {
@@ -25,9 +27,21 @@ const themeInitScript = `(function() {
   } catch (e) {}
 })();`
 
+const langInitScript = `(function() {
+  try {
+    var key = "thesis-checker-lang";
+    var raw = localStorage.getItem(key);
+    var lang = "uk";
+    if (raw === "uk" || raw === "en") {
+      lang = raw;
+    }
+    document.documentElement.lang = lang;
+  } catch (e) {}
+})();`
+
 export const metadata: Metadata = {
   title: 'Thesis Checker',
-  description: 'Перевірка форматування дипломної роботи: шрифт, інтервали, вирівнювання та інше',
+  description: uk.description,
   generator: 'v0.app',
   icons: {
     icon: [
@@ -65,9 +79,12 @@ export default function RootLayout({
     <html lang="uk" className="bg-background" suppressHydrationWarning>
       <head>
         <script id="theme-init" data-next-head dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script id="lang-init" data-next-head dangerouslySetInnerHTML={{ __html: langInitScript }} />
       </head>
       <body className="antialiased">
-        <ThemeProvider>{children}</ThemeProvider>
+        <LanguageProvider>
+          <ThemeProvider>{children}</ThemeProvider>
+        </LanguageProvider>
       </body>
     </html>
   )
