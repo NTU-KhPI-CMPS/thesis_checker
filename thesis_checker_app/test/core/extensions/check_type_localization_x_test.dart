@@ -126,7 +126,7 @@ void main() {
           [
             const Locale('en'),
             CheckCategory.spacing,
-            'Line spacing and paragraph spacing',
+            'Line spacing, paragraph spacing and first-line indent',
           ],
           [
             const Locale('en'),
@@ -156,7 +156,7 @@ void main() {
           [
             const Locale('uk'),
             CheckCategory.spacing,
-            'Міжрядковий і відступи навколо абзаців',
+            'Міжрядковий, відступи навколо абзаців і відступ першого рядка',
           ],
           [
             const Locale('uk'),
