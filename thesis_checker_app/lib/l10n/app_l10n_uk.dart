@@ -39,6 +39,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get downloadDocumentButton => 'Завантажити шаблон';
 
   @override
+  String get downloadDocumentError =>
+      'Сталася невідома помилка при завантаженні документу';
+
+  @override
   String get navAnalysis => 'Аналіз';
 
   @override

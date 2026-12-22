@@ -38,6 +38,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get downloadDocumentButton => 'Download template';
 
   @override
+  String get downloadDocumentError =>
+      'An unknown error occurred while downloading the document';
+
+  @override
   String get navAnalysis => 'Analysis';
 
   @override

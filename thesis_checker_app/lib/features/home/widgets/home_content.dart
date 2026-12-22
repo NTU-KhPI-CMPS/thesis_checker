@@ -1,5 +1,7 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:file_saver/file_saver.dart';
 import 'package:thesis_checker/core/constants/available_check_types.dart';
 import 'package:thesis_checker/core/extensions/check_type_localization_x.dart';
 import 'package:thesis_checker/core/widgets/ButtonWithHoverEffect.dart';
@@ -178,12 +180,38 @@ class _HomeContentState extends State<HomeContent> {
     Color accentColor,
     AppLocalizations l10n
     ) {
+    final messenger = ScaffoldMessenger.of(context);
+
     return ButtonWithHoverEffect(
       text: l10n.downloadDocumentButton,
       buttonIsHovered: buttonIsHovered,
       onHover: (isHovered) => setState(() => buttonIsHovered = isHovered),
       accentColor: accentColor,
-      onTap: () => print(1),
+      onTap: () async {
+        try {
+          final data = await rootBundle.load('assets/templates/template.docx');
+          final bytes = data.buffer.asUint8List(
+            data.offsetInBytes,
+            data.lengthInBytes,
+          );
+
+          await FileSaver.instance.saveAs(
+            name: 'template',
+            bytes: bytes,
+            fileExtension: 'docx',
+            mimeType: MimeType.microsoftWord,
+          );
+        } catch (e) {
+          debugPrint('Template download failed: $e');
+          if (!mounted) {
+            return;
+          }
+
+          messenger.showSnackBar(
+            SnackBar(content: Text(l10n.downloadDocumentError)),
+          );
+        }
+      },
     );
   }
 

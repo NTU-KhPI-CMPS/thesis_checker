@@ -37,6 +37,10 @@
   "@downloadDocumentButton" : {
     "description": "Текст кнопки для завантаження шаблону"
   },
+  "downloadDocumentError": "Сталася невідома помилка при завантаженні документу",
+  "@downloadDocumentError": {
+    "description": "Повідомлення, яке показується, якщо не вдалося завантажити шаблон"
+  },
   "@@comment_loading": "Екран аналізу",
   "navAnalysis": "Аналіз",
   "@navAnalysis": {

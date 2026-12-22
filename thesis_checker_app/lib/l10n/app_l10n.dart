@@ -152,6 +152,12 @@ abstract class AppLocalizations {
   /// **'Download template'**
   String get downloadDocumentButton;
 
+  /// Message shown when the template could not be downloaded
+  ///
+  /// In en, this message translates to:
+  /// **'An unknown error occurred while downloading the document'**
+  String get downloadDocumentError;
+
   /// Navigation label for the analysis screen
   ///
   /// In en, this message translates to:

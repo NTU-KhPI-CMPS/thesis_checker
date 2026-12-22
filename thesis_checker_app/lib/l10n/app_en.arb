@@ -37,6 +37,10 @@
   "@downloadDocumentButton": {
     "description": "Text of the button for downloading the template"
   },
+  "downloadDocumentError": "An unknown error occurred while downloading the document",
+  "@downloadDocumentError": {
+    "description": "Message shown when the template could not be downloaded"
+  },
   "@@comment_loading": "Analysis screen",
   "navAnalysis": "Analysis",
   "@navAnalysis": {
