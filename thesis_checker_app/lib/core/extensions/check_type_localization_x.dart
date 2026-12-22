@@ -14,6 +14,8 @@ extension CheckTypeLocalizationX on CheckTypeInfo {
       CheckCategory.alignment => l10n.checkTypeAlignmentTitle,
       CheckCategory.formula => l10n.checkTypeFormulaTitle,
       CheckCategory.list => l10n.checkTypeListTitle,
+      CheckCategory.figure => l10n.checkTypeFigureTitle,
+      CheckCategory.table => l10n.checkTypeTableTitle,
       CheckCategory.other => l10n.checkTypeOtherTitle
     };
   }
@@ -28,6 +30,8 @@ extension CheckTypeLocalizationX on CheckTypeInfo {
       CheckCategory.alignment => l10n.checkTypeAlignmentDescription,
       CheckCategory.formula => l10n.checkTypeFormulaDescription,
       CheckCategory.list => l10n.checkTypeListDescription,
+      CheckCategory.figure => l10n.checkTypeFigureDescription,
+      CheckCategory.table => l10n.checkTypeTableDescription,
       CheckCategory.other => l10n.checkTypeOtherDescription
     };
   }

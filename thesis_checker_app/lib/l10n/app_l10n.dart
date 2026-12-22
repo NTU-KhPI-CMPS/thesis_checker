@@ -317,7 +317,7 @@ abstract class AppLocalizations {
   /// Description for the spacing check category
   ///
   /// In en, this message translates to:
-  /// **'Line spacing and paragraph spacing'**
+  /// **'Line spacing, paragraph spacing and first-line indent'**
   String get checkTypeSpacingDescription;
 
   /// Title for the alignment check category
@@ -361,6 +361,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other'**
   String get checkTypeOtherTitle;
+
+  /// Title of the figures check category
+  ///
+  /// In en, this message translates to:
+  /// **'Figures'**
+  String get checkTypeFigureTitle;
+
+  /// Description of the figures check category
+  ///
+  /// In en, this message translates to:
+  /// **'Alignment, caption, spacing'**
+  String get checkTypeFigureDescription;
+
+  /// Title of the tables check category
+  ///
+  /// In en, this message translates to:
+  /// **'Tables'**
+  String get checkTypeTableTitle;
+
+  /// Description of the tables check category
+  ///
+  /// In en, this message translates to:
+  /// **'Spacing, font size and font name'**
+  String get checkTypeTableDescription;
 
   /// Description for the other checks category
   ///

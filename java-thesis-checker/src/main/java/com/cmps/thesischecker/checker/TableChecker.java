@@ -377,7 +377,7 @@ public class TableChecker implements Checker {
     private static FormatError buildTableFontNameError(String paragraphText, Set<String> incorrectFonts) {
         FormatError error = new FormatError();
         error.setId("err_table_font_name");
-        error.setCategory(ErrorCategory.FONT_NAME);
+        error.setCategory(ErrorCategory.TABLE);
         error.setSeverity("warning");
         error.setTitle("Невірна назва шрифта у таблиці");
         error.setParagraphText(paragraphText);
@@ -389,7 +389,7 @@ public class TableChecker implements Checker {
     private static FormatError buildTableFontSizeError(String paragraphText, Set<String> incorrectSizes) {
         FormatError error = new FormatError();
         error.setId("err_table_font_size");
-        error.setCategory(ErrorCategory.FONT_SIZE);
+        error.setCategory(ErrorCategory.TABLE);
         error.setSeverity("error");
         error.setTitle("Неправильний розмір шрифта у таблиці");
         error.setParagraphText(paragraphText);
@@ -401,7 +401,7 @@ public class TableChecker implements Checker {
     private static FormatError buildTableSpacingBeforeError(String paragraphText, TableSpacing spacing) {
         FormatError error = new FormatError();
         error.setId("err_table_spacing_before");
-        error.setCategory(ErrorCategory.SPACING);
+        error.setCategory(ErrorCategory.TABLE);
         error.setSeverity("error");
         error.setTitle("Невірний відступ перед абзацем у таблиці");
         error.setParagraphText(paragraphText);
@@ -413,7 +413,7 @@ public class TableChecker implements Checker {
     private static FormatError buildTableSpacingAfterError(String paragraphText, TableSpacing spacing) {
         FormatError error = new FormatError();
         error.setId("err_table_spacing_after");
-        error.setCategory(ErrorCategory.SPACING);
+        error.setCategory(ErrorCategory.TABLE);
         error.setSeverity("error");
         error.setTitle("Невірний відступ після абзацу у таблиці");
         error.setParagraphText(paragraphText);

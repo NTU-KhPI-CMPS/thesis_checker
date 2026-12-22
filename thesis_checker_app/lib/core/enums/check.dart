@@ -7,10 +7,11 @@ enum Check {
   listFormatting('LIST_FORMATTING'),
   spacing('SPACING'),
   indentation('INDENTATION'),
-  // firstLineIndentation('FIRST_LINE_INDENTATION'), need to add this code when the checker will be implemented
+  firstLineIndentation('FIRST_LINE_INDENTATION'),
   structuralElement('STRUCTURAL_ELEMENT'),
   formula('FORMULA'),
   figure('FIGURE'),
+  table('TABLE'),
   other('OTHER');
 
   final String name;

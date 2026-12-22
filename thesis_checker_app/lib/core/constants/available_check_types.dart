@@ -12,7 +12,12 @@ class AvailableCheckTypes {
     ),
     CheckTypeInfo(
       category: CheckCategory.spacing,
-      checks: [Check.lineSpacing, Check.indentation, Check.spacing],
+      checks: [
+        Check.lineSpacing,
+        Check.indentation,
+        Check.spacing,
+        Check.firstLineIndentation
+      ],
       iconPath: 'assets/images/up_down_arrow.png',
     ),
     CheckTypeInfo(
@@ -31,8 +36,18 @@ class AvailableCheckTypes {
       iconPath: 'assets/images/list_item.png',
     ),
     CheckTypeInfo(
+      category: CheckCategory.figure,
+      checks: [Check.figure],
+      iconPath: 'assets/images/picture.png'
+    ),
+    CheckTypeInfo(
+        category: CheckCategory.table,
+        checks: [Check.table],
+        iconPath: 'assets/images/clipboard.png'
+    ),
+    CheckTypeInfo(
       category: CheckCategory.other,
-      checks: [Check.structuralElement, Check.figure],
+      checks: [Check.structuralElement],
       iconPath: 'assets/images/other_checks.png',
     ),
   ];
