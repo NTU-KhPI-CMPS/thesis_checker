@@ -158,7 +158,7 @@
   "@checkTypeSpacingTitle": {
     "description": "Title for the spacing check category"
   },
-  "checkTypeSpacingDescription": "Line spacing and paragraph spacing",
+  "checkTypeSpacingDescription": "Line spacing, paragraph spacing and first-line indent",
   "@checkTypeSpacingDescription": {
     "description": "Description for the spacing check category"
   },
@@ -189,6 +189,22 @@
   "checkTypeOtherTitle": "Other",
   "@checkTypeOtherTitle": {
     "description": "Title for the other checks category"
+  },
+  "checkTypeFigureTitle": "Figures",
+  "@checkTypeFigureTitle": {
+    "description": "Title of the figures check category"
+  },
+  "checkTypeFigureDescription": "Alignment, caption, spacing",
+  "@checkTypeFigureDescription": {
+    "description": "Description of the figures check category"
+  },
+  "checkTypeTableTitle": "Tables",
+  "@checkTypeTableTitle": {
+    "description": "Title of the tables check category"
+  },
+  "checkTypeTableDescription": "Spacing, font size and font name",
+  "@checkTypeTableDescription": {
+    "description": "Description of the tables check category"
   },
   "checkTypeOtherDescription": "Other checks that do not fit into categories",
   "@checkTypeOtherDescription": {

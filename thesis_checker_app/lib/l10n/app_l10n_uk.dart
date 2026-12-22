@@ -134,7 +134,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get checkTypeSpacingDescription =>
-      'Міжрядковий і відступи навколо абзаців';
+      'Міжрядковий, відступи навколо абзаців і відступ першого рядка';
 
   @override
   String get checkTypeAlignmentTitle => 'Вирівнювання';
@@ -159,6 +159,18 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get checkTypeOtherTitle => 'Інші';
+
+  @override
+  String get checkTypeFigureTitle => 'Рисунки';
+
+  @override
+  String get checkTypeFigureDescription => 'Вирівнювання, підпис, відступи';
+
+  @override
+  String get checkTypeTableTitle => 'Таблиці';
+
+  @override
+  String get checkTypeTableDescription => 'Відступи, розмір та назва шрифту';
 
   @override
   String get checkTypeOtherDescription =>

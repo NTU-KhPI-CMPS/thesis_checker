@@ -127,7 +127,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get checkTypeSpacingDescription =>
-      'Line spacing and paragraph spacing';
+      'Line spacing, paragraph spacing and first-line indent';
 
   @override
   String get checkTypeAlignmentTitle => 'Alignment';
@@ -151,6 +151,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get checkTypeOtherTitle => 'Other';
+
+  @override
+  String get checkTypeFigureTitle => 'Figures';
+
+  @override
+  String get checkTypeFigureDescription => 'Alignment, caption, spacing';
+
+  @override
+  String get checkTypeTableTitle => 'Tables';
+
+  @override
+  String get checkTypeTableDescription => 'Spacing, font size and font name';
 
   @override
   String get checkTypeOtherDescription =>

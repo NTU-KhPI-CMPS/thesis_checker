@@ -158,7 +158,7 @@
   "@checkTypeSpacingTitle": {
     "description": "Заголовок категорії перевірки інтервалів"
   },
-  "checkTypeSpacingDescription": "Міжрядковий і відступи навколо абзаців",
+  "checkTypeSpacingDescription": "Міжрядковий, відступи навколо абзаців і відступ першого рядка",
   "@checkTypeSpacingDescription": {
     "description": "Опис категорії перевірки інтервалів"
   },
@@ -185,6 +185,22 @@
   "checkTypeListDescription": "Вкладеність, маркери, формат нумарації на відповідному рівні",
   "@checkTypeListDescription": {
     "description": "Опис категорії перевірки списків"
+  },
+  "checkTypeFigureTitle": "Рисунки",
+   "@checkTypeFigureTitle": {
+     "description": "Заголовок категорії перевірки рисунків"
+  },
+  "checkTypeFigureDescription": "Вирівнювання, підпис, відступи",
+   "@checkTypeFigureDescription": {
+     "description": "Опис категорії перевірки рисунків"
+  },
+  "checkTypeTableTitle": "Таблиці",
+   "@checkTypeTableTitle": {
+     "description": "Заголовок категорії перевірки таблиць"
+  },
+  "checkTypeTableDescription": "Відступи, розмір та назва шрифту",
+   "@checkTypeTableDescription": {
+     "description": "Опис категорії перевірки таблиць"
   },
   "checkTypeOtherTitle": "Інші",
   "@checkTypeOtherTitle": {

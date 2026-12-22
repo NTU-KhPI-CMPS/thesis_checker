@@ -12,5 +12,6 @@ public enum ErrorCategory {
     STRUCTURAL_ELEMENT,
     FORMULA,
     FIGURE,
+    TABLE,
     FILE
 }
