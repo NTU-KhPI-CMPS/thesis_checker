@@ -7,9 +7,9 @@ import { asset } from "@/lib/asset"
 import { useLanguage } from "@/components/language-provider"
 
 const developers = [
-  { name: { uk: "Несміян Світлана", en: "Nesmiian Svitlana" }, role: "", src: "/developers/nesmiian-svitlana.webp" },
-  { name: { uk: "Марюхна Дмитро", en: "Mariukhna Dmytro" }, role: "", src: "/developers/mariukhna-dmytro.webp" },
-  { name: { uk: "Бородін Марія", en: "Borodin Mariia" }, role: "", src: "/developers/borodin-mariia.webp" },
+  { name: { uk: "Несміян Світлана", en: "Nesmiian Svitlana" }, role: "", src: asset("/developers/nesmiian-svitlana.webp") },
+  { name: { uk: "Марюхна Дмитро", en: "Mariukhna Dmytro" }, role: "", src: asset("/developers/mariukhna-dmytro.webp") },
+  { name: { uk: "Бородін Марія", en: "Borodin Mariia" }, role: "", src: asset("/developers/borodin-mariia.webp") },
 ]
 
 const screenshots = [
