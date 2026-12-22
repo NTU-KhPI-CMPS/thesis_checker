@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-class CustomAnimatedButton extends StatelessWidget {
+class ButtonWithHoverEffect extends StatelessWidget {
   final String text;
   final bool buttonIsHovered;
   final Color accentColor;
   final VoidCallback? onTap;
   final ValueChanged<bool>? onHover;
 
-  const CustomAnimatedButton({
+  const ButtonWithHoverEffect({
     super.key,
     required this.text,
     required this.buttonIsHovered,

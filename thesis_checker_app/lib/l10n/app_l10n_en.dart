@@ -28,6 +28,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uploadSelectFile => '+ Select file';
 
   @override
+  String get infoAboutDownloadDocument => 'Template with ready-made formatting';
+
+  @override
+  String get descriptionAboutDownloadDocument =>
+      'Download a template set up according to the methodological guidelines';
+
+  @override
+  String get downloadDocumentButton => 'Download template';
+
+  @override
+  String get downloadDocumentError =>
+      'An unknown error occurred while downloading the document';
+
+  @override
   String get navAnalysis => 'Analysis';
 
   @override

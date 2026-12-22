@@ -25,6 +25,22 @@
   "@uploadSelectFile": {
     "description": "Button text for opening the file picker"
   },
+  "infoAboutDownloadDocument": "Template with ready-made formatting",
+  "@infoAboutDownloadDocument": {
+    "description": "Title of the container about downloading a pre-configured document"
+  },
+  "descriptionAboutDownloadDocument": "Download a template set up according to the methodological guidelines",
+  "@descriptionAboutDownloadDocument": {
+    "description": "Description of the document the user can download"
+  },
+  "downloadDocumentButton": "Download template",
+  "@downloadDocumentButton": {
+    "description": "Text of the button for downloading the template"
+  },
+  "downloadDocumentError": "An unknown error occurred while downloading the document",
+  "@downloadDocumentError": {
+    "description": "Message shown when the template could not be downloaded"
+  },
   "@@comment_loading": "Analysis screen",
   "navAnalysis": "Analysis",
   "@navAnalysis": {

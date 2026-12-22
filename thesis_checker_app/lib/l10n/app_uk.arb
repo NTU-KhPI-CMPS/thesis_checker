@@ -25,6 +25,22 @@
   "@uploadSelectFile": {
     "description": "Текст кнопки для відкриття вибору файлу"
   },
+  "infoAboutDownloadDocument" : "Документ з готовими налаштуваннями",
+  "@infoAboutDownloadDocument" : {
+    "description": "Текст для контейнеру з інформацією про можливість отримання налаштованого документу"
+  },
+  "descriptionAboutDownloadDocument" : "Завантажте шаблон, налаштований за вимогами методичних рекомендацій",
+  "@descriptionAboutDownloadDocument" : {
+    "description": "Опис, який документ можна отримати"
+  },
+  "downloadDocumentButton" : "Завантажити шаблон",
+  "@downloadDocumentButton" : {
+    "description": "Текст кнопки для завантаження шаблону"
+  },
+  "downloadDocumentError": "Сталася невідома помилка при завантаженні документу",
+  "@downloadDocumentError": {
+    "description": "Повідомлення, яке показується, якщо не вдалося завантажити шаблон"
+  },
   "@@comment_loading": "Екран аналізу",
   "navAnalysis": "Аналіз",
   "@navAnalysis": {

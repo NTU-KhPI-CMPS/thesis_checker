@@ -2,9 +2,9 @@ import 'package:desktop_drop/desktop_drop.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:thesis_checker/core/widgets/ButtonWithHoverEffect.dart';
 import 'package:thesis_checker/features/home/bloc/file_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:thesis_checker/features/home/widgets/custom_animated_button.dart';
 import 'package:thesis_checker/l10n/l10n.dart';
 
 /// Interactive drop area for uploading thesis files.
@@ -107,7 +107,7 @@ class _UploadZoneState extends State<UploadZone> {
                   ),
                 ),
                 SizedBox(height: 24.0),
-                CustomAnimatedButton(
+                ButtonWithHoverEffect(
                     text: l10n.uploadSelectFile,
                     buttonIsHovered: buttonIsHovered,
                     accentColor: accentColor,

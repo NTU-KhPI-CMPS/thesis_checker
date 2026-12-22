@@ -5,10 +5,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:thesis_checker/core/constants/app_colors.dart';
 import 'package:thesis_checker/core/constants/available_check_types.dart';
 import 'package:thesis_checker/core/extensions/check_type_localization_x.dart';
+import 'package:thesis_checker/core/widgets/ButtonWithHoverEffect.dart';
 import 'package:thesis_checker/l10n/l10n.dart';
 import 'package:thesis_checker/models/check_type_info.dart';
 import 'package:thesis_checker/features/analysis_options_dialog/widgets/clickable_option_card.dart';
-import 'package:thesis_checker/features/home/widgets/custom_animated_button.dart';
 import 'package:thesis_checker/features/analysis_options_dialog/widgets/dialog_info_card.dart';
 import 'package:thesis_checker/features/home/bloc/file_bloc.dart';
 
@@ -356,7 +356,7 @@ class _AnalysisOptionsDialogState extends State<AnalysisOptionsDialog> with Sing
                           ),
                           const SizedBox(width: 12.0),
                           Expanded(
-                            child: CustomAnimatedButton(
+                            child: ButtonWithHoverEffect(
                               text: l10n.dialogStartAnalysis,
                               buttonIsHovered: _startButtonIsHovered,
                               accentColor: accentColor,

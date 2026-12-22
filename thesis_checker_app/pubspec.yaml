@@ -55,6 +55,7 @@ dependencies:
   path: ^1.9.1
   auto_size_text: ^3.0.0
   parameterized_test: ^2.0.2
+  file_saver: ^0.7.0
   flutter_localizations:
     sdk: flutter
   shared_preferences: ^2.5.5
@@ -90,6 +91,7 @@ flutter:
   assets:
   - assets/images/
   - assets/checker/
+  - assets/templates/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

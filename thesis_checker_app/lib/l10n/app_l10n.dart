@@ -134,6 +134,30 @@ abstract class AppLocalizations {
   /// **'+ Select file'**
   String get uploadSelectFile;
 
+  /// Title of the container about downloading a pre-configured document
+  ///
+  /// In en, this message translates to:
+  /// **'Template with ready-made formatting'**
+  String get infoAboutDownloadDocument;
+
+  /// Description of the document the user can download
+  ///
+  /// In en, this message translates to:
+  /// **'Download a template set up according to the methodological guidelines'**
+  String get descriptionAboutDownloadDocument;
+
+  /// Text of the button for downloading the template
+  ///
+  /// In en, this message translates to:
+  /// **'Download template'**
+  String get downloadDocumentButton;
+
+  /// Message shown when the template could not be downloaded
+  ///
+  /// In en, this message translates to:
+  /// **'An unknown error occurred while downloading the document'**
+  String get downloadDocumentError;
+
   /// Navigation label for the analysis screen
   ///
   /// In en, this message translates to:
