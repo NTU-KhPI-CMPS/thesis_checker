@@ -29,6 +29,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get uploadSelectFile => '+ Обрати файл';
 
   @override
+  String get infoAboutDownloadDocument => 'Документ з готовими налаштуваннями';
+
+  @override
+  String get descriptionAboutDownloadDocument =>
+      'Завантажте шаблон, налаштований за вимогами методичних рекомендацій';
+
+  @override
+  String get downloadDocumentButton => 'Завантажити шаблон';
+
+  @override
   String get navAnalysis => 'Аналіз';
 
   @override

@@ -6,9 +6,9 @@ import 'package:thesis_checker/core/constants/available_check_types.dart';
 import 'package:thesis_checker/core/constants/app_colors.dart';
 import 'package:thesis_checker/core/extensions/check_type_localization_x.dart';
 import 'package:thesis_checker/core/extensions/error_localization_x.dart';
+import 'package:thesis_checker/core/widgets/ButtonWithHoverEffect.dart';
 import 'package:thesis_checker/core/widgets/checkbox_container.dart';
 import 'package:thesis_checker/core/widgets/hint_text.dart';
-import 'package:thesis_checker/features/home/widgets/custom_animated_button.dart';
 import 'package:thesis_checker/features/result/widgets/error_count_badge.dart';
 import 'package:thesis_checker/features/result/widgets/error_detail_card.dart';
 import 'package:thesis_checker/core/widgets/info_card.dart';
@@ -316,7 +316,7 @@ class _ResultViewState extends State<ResultView> {
       Color accentColor,
       BuildContext context,
     ) {
-    return CustomAnimatedButton(
+    return ButtonWithHoverEffect(
       text: l10n.retryAnalysis,
       buttonIsHovered: buttonIsHovered,
       accentColor: accentColor,
