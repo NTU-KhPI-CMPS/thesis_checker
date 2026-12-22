@@ -177,8 +177,8 @@ class _HomeContentState extends State<HomeContent> {
   }
 
   ButtonWithHoverEffect _buildButtonWithHoverEffect(
-    Color accentColor,
-    AppLocalizations l10n
+      Color accentColor,
+      AppLocalizations l10n
     ) {
     final messenger = ScaffoldMessenger.of(context);
 
@@ -216,9 +216,9 @@ class _HomeContentState extends State<HomeContent> {
   }
 
   Row _infoCardText(
-    Color mainTextColor,
-    Color secondTextColor,
-    AppLocalizations l10n
+      Color mainTextColor,
+      Color secondTextColor,
+      AppLocalizations l10n
     ) {
     return Row(
       mainAxisSize: MainAxisSize.min,
