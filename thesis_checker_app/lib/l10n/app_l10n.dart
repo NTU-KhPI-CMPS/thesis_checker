@@ -320,6 +320,24 @@ abstract class AppLocalizations {
   /// **'Localization'**
   String get settingsLocalizationSection;
 
+  /// Text for the button that marks all checks as selected
+  ///
+  /// In en, this message translates to:
+  /// **'Select all checks'**
+  String get chooseAllChecks;
+
+  /// Text for the button that clears all selected checks
+  ///
+  /// In en, this message translates to:
+  /// **'Deselect all checks'**
+  String get clearAllChecks;
+
+  /// Message shown when no checks are selected
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one check in settings'**
+  String get selectAtLeastOneCheck;
+
   /// Error message shown in a snackbar
   ///
   /// In en, this message translates to:

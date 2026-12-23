@@ -3,7 +3,7 @@ import 'package:thesis_checker/features/modal_windows/widgets/dialog_header.dart
 import 'package:thesis_checker/features/modal_windows/widgets/setting_parameter_button.dart';
 import 'package:thesis_checker/features/modal_windows/widgets/settings_general_content.dart';
 import 'package:thesis_checker/l10n/app_l10n.dart';
-import 'package:thesis_checker/features/modal_windows/widgets/settings_checks_content.dart';
+import 'package:thesis_checker/features/modal_windows/widgets/checks_selector.dart';
 
 /// Settings dialog
 class SettingsView extends StatefulWidget {
@@ -14,8 +14,6 @@ class SettingsView extends StatefulWidget {
 }
 
 class _SettingsViewState extends State<SettingsView> {
-  bool isError = false;
-
   String _selectedContent = '_appSettings';
 
   @override
@@ -73,14 +71,11 @@ class _SettingsViewState extends State<SettingsView> {
           ),
         ),
         const SizedBox(
-          height: 15.0
-        ),
-        const SizedBox(
-          height: 15.0,
+          height: 30.0
         ),
         switch (_selectedContent) {
           '_appSettings' => const SettingsGeneralContent(),
-          '_checks' => const SettingsChecksContent(),
+          '_checks' => const ChecksSelector(),
           _ => const SizedBox.shrink(),
         },
       ],

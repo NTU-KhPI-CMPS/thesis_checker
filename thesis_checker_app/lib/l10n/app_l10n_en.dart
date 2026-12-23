@@ -141,6 +141,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLocalizationSection => 'Localization';
 
   @override
+  String get chooseAllChecks => 'Select all checks';
+
+  @override
+  String get clearAllChecks => 'Deselect all checks';
+
+  @override
+  String get selectAtLeastOneCheck => 'Select at least one check in settings';
+
+  @override
   String snackbarError(String error) {
     return 'An error occurred: $error';
   }

@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:thesis_checker/core/constants/app_colors.dart';
-import 'package:thesis_checker/core/constants/available_check_types.dart';
-import 'package:thesis_checker/core/widgets/ButtonWithHoverEffect.dart';
+import 'package:thesis_checker/core/widgets/button_with_hover_effect.dart';
+import 'package:thesis_checker/features/modal_windows/cubit/check_selection_cubit.dart';
 import 'package:thesis_checker/features/modal_windows/modal_window.dart';
-import 'package:thesis_checker/core/widgets/info_text.dart';
-import 'package:thesis_checker/features/modal_windows/widgets/checks_grid.dart';
 import 'package:thesis_checker/features/modal_windows/widgets/dialog_header.dart';
 import 'package:thesis_checker/features/modal_windows/widgets/dialog_info_card.dart';
 import 'package:thesis_checker/features/home/bloc/file_bloc.dart';
+import 'package:thesis_checker/features/modal_windows/widgets/checks_selector.dart';
 import 'package:thesis_checker/l10n/app_l10n.dart';
-import 'package:thesis_checker/models/check_type_info.dart';
 
 /// Chooses checks for document analysis.
 class AnalysisOptionsView extends StatefulWidget {
@@ -32,8 +30,6 @@ class _AnalysisOptionsViewState extends State<AnalysisOptionsView> {
   bool _startButtonIsHovered = false;
 
   bool isError = false;
-
-  final Set<CheckTypeInfo> selectedChecks = AvailableCheckTypes.checkTypes.toSet();
 
   @override
   Widget build(BuildContext context) {
@@ -67,14 +63,7 @@ class _AnalysisOptionsViewState extends State<AnalysisOptionsView> {
             infoText: widget.fileName
         ),
         SizedBox(height: 12.0),
-        InfoText(text: l10n.dialogChooseChecks),
-        SizedBox(height: 12.0),
-        ChecksGrid(
-          selected: selectedChecks.map((type) => type.category).toSet(),
-          onChanged: (option, checked) => setState(() {
-            checked ? selectedChecks.add(option) : selectedChecks.remove(option);
-          }),
-        ),
+        ChecksSelector(),
         SizedBox(height: 5.0),
         Row(
           children: [
@@ -154,27 +143,25 @@ class _AnalysisOptionsViewState extends State<AnalysisOptionsView> {
             const SizedBox(width: 12.0),
             Expanded(
               child: ButtonWithHoverEffect(
-                  text: l10n.dialogStartAnalysis,
-                  buttonIsHovered: _startButtonIsHovered,
-                  accentColor: accentColor,
-                  onTap: () {
-                    if (selectedChecks.isNotEmpty) {
-                      context.read<FileBloc>().add(
-                        FileDroppedEvent(
-                            filePath: widget.filePath,
-                            fileName: widget.fileName,
-                            selectedChecks: selectedChecks.containsAll(
-                                AvailableCheckTypes.checkTypes.toSet())
-                                ? [] : selectedChecks.toList(growable: false)
-                        ),
-                      );
-                      Navigator.of(context).pop();
-                    } else {
-                      setState(() => isError = true);
-                      ModalWindow.of(context).shake();
-                    }
-                  },
-                  onHover: (isHovered) => setState(() => _startButtonIsHovered = isHovered)
+                text: l10n.dialogStartAnalysis,
+                buttonIsHovered: _startButtonIsHovered,
+                accentColor: accentColor,
+                onTap: () {
+                  final categories =
+                      context.read<CheckSelectionCubit>().state.selectedCategories;
+
+                  if (categories.isEmpty) {
+                    setState(() => isError = true);
+                    ModalWindow.of(context).shake();
+                    return;
+                  }
+
+                  context.read<FileBloc>().add(
+                    FileDroppedEvent(filePath: widget.filePath, fileName: widget.fileName),
+                  );
+                  Navigator.of(context).pop();
+                },
+                onHover: (isHovered) => setState(() => _startButtonIsHovered = isHovered)
               ),
             ),
           ],

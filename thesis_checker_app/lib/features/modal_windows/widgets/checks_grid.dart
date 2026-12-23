@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:thesis_checker/core/constants/available_check_types.dart';
 import 'package:thesis_checker/core/extensions/check_type_localization_x.dart';
+import 'package:thesis_checker/core/widgets/info_text.dart';
+import 'package:thesis_checker/features/modal_windows/cubit/check_selection_cubit.dart';
 import 'package:thesis_checker/features/modal_windows/widgets/clickable_option_card.dart';
+import 'package:thesis_checker/l10n/l10n.dart';
 import 'package:thesis_checker/models/check_type_info.dart';
 
 /// Responsive grid of selectable check types.
@@ -17,6 +21,10 @@ class ChecksGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final textColor = Theme.of(context).primaryColor;
+    final checksSelected = selected.isNotEmpty;
+
     return LayoutBuilder(
       builder: (context, constraints) {
         final columns = constraints.maxWidth < 400 ? 1 : 2;
@@ -25,6 +33,34 @@ class ChecksGrid extends StatelessWidget {
         return Column(
           spacing: 14.0,
           children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                InfoText(
+                  text: l10n.dialogChooseChecks
+                ),
+                GestureDetector(
+                  onTap: () {
+                    if (checksSelected) {
+                      context.read<CheckSelectionCubit>().clearChosenCategories();
+                    } else {
+                      context.read<CheckSelectionCubit>().selectAllCategories();
+                    }
+                  },
+                  child: Text(
+                    checksSelected ? l10n.clearAllChecks :
+                        l10n.chooseAllChecks,
+                    style: TextStyle(
+                      fontFamily: 'FunnelSans',
+                      fontSize: 13.0,
+                      fontWeight: FontWeight.w600,
+                      color: textColor,
+                      letterSpacing: 0.5,
+                    ),
+                  )
+                )
+              ],
+            ),
             for (var i = 0; i < options.length; i += columns)
               IntrinsicHeight(
                 child: Row(

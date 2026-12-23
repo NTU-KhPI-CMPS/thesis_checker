@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:thesis_checker/core/constants/available_check_types.dart';
 import 'package:thesis_checker/core/errors/analysis_exception.dart';
 import 'package:thesis_checker/core/extensions/analysis_error_localization_x.dart';
 import 'package:thesis_checker/core/widgets/page_container.dart';
+import 'package:thesis_checker/features/modal_windows/cubit/check_selection_cubit.dart';
 import 'package:thesis_checker/features/modal_windows/modal_window.dart';
 import 'package:thesis_checker/features/modal_windows/views/settings_view.dart';
 import 'package:thesis_checker/features/home/bloc/file_bloc.dart';
@@ -13,6 +15,7 @@ import 'package:thesis_checker/features/loading_analysis/view/loading_analysis_v
 import 'package:thesis_checker/features/result/view/result_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:thesis_checker/l10n/l10n.dart';
+import 'package:thesis_checker/models/check_type_info.dart';
 
 /// Main screen that renders navigation, page content, and upload feedback.
 class HomeView extends StatefulWidget {
@@ -83,16 +86,31 @@ class _HomeViewState extends State<HomeView> {
     return BlocListener<FileBloc, FileState>(
       listener: (context, state) {
         if (state is FileUploadedState) {
-          setState(() {
-            selectedIndex = 1;
-            context.read<AnalysisBloc>().add(
-              StartAnalysisEvent(
-                filePath: state.filePath,
-                fileName: state.fileName,
-                selectedChecks: state.selectedChecks
-              )
-            );
-          });
+          final categories =
+              context.read<CheckSelectionCubit>().state.selectedCategories;
+
+          if (categories.isEmpty) {
+            ScaffoldMessenger.of(context)
+              ..hideCurrentSnackBar()
+              ..showSnackBar(SnackBar(content: Text(l10n.selectAtLeastOneCheck)));
+            context.read<FileBloc>().add(ResetFileEvent());
+            return;
+          }
+
+          final checks = AvailableCheckTypes.checkTypes
+              .where((type) => categories.contains(type.category))
+              .toList();
+
+          setState(() => selectedIndex = 1);
+          context.read<AnalysisBloc>().add(
+            StartAnalysisEvent(
+              filePath: state.filePath,
+              fileName: state.fileName,
+              selectedChecks: checks.length == AvailableCheckTypes.checkTypes.length
+                  ? <CheckTypeInfo>[]
+                  : checks,
+            ),
+          );
         }
         if (state is FileUploadErrorState) {
           ScaffoldMessenger.of(context).showSnackBar(

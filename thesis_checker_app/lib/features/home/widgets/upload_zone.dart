@@ -2,14 +2,10 @@ import 'package:desktop_drop/desktop_drop.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:thesis_checker/core/widgets/ButtonWithHoverEffect.dart';
+import 'package:thesis_checker/core/widgets/button_with_hover_effect.dart';
 import 'package:thesis_checker/features/home/bloc/file_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:thesis_checker/l10n/l10n.dart';
-import 'package:thesis_checker/core/constants/available_check_types.dart';
-import 'package:thesis_checker/core/di/injection_container.dart';
-import 'package:thesis_checker/data/repositories/application_preferences_repository.dart';
-import 'package:thesis_checker/models/check_type_info.dart';
 
 /// Interactive drop area for uploading thesis files.
 class UploadZone extends StatefulWidget {
@@ -23,19 +19,6 @@ class UploadZone extends StatefulWidget {
 class _UploadZoneState extends State<UploadZone> {
   bool buttonIsHovered = false;
   bool containerIsHovered = false;
-
-  List<CheckTypeInfo> _getSelectedChecks() {
-    final preferences = getIt<ApplicationPreferencesRepository>();
-    final selectedCategories = preferences.getSelectedCheckCategories();
-
-    if (selectedCategories.length == AvailableCheckTypes.checkTypes.length) {
-      return [];
-    }
-
-    return AvailableCheckTypes.checkTypes
-        .where((check) => selectedCategories.contains(check.category))
-        .toList();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -80,8 +63,7 @@ class _UploadZoneState extends State<UploadZone> {
             context.read<FileBloc>().add(
               FileDroppedEvent(
                 filePath: filePath,
-                fileName: fileName,
-                selectedChecks: _getSelectedChecks(),
+                fileName: fileName
               )
             );
           },
@@ -141,7 +123,6 @@ class _UploadZoneState extends State<UploadZone> {
                           FileDroppedEvent(
                             fileName: fileName,
                             filePath: filePath,
-                            selectedChecks: _getSelectedChecks(),
                           ),
                         );
                       }

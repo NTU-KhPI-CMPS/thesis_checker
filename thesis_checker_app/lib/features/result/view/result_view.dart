@@ -6,7 +6,7 @@ import 'package:thesis_checker/core/constants/available_check_types.dart';
 import 'package:thesis_checker/core/constants/app_colors.dart';
 import 'package:thesis_checker/core/extensions/check_type_localization_x.dart';
 import 'package:thesis_checker/core/extensions/error_localization_x.dart';
-import 'package:thesis_checker/core/widgets/ButtonWithHoverEffect.dart';
+import 'package:thesis_checker/core/widgets/button_with_hover_effect.dart';
 import 'package:thesis_checker/core/widgets/checkbox_container.dart';
 import 'package:thesis_checker/core/widgets/hint_text.dart';
 import 'package:thesis_checker/features/modal_windows/views/analysis_options_view.dart';

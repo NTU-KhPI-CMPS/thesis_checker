@@ -8,15 +8,9 @@ import 'package:thesis_checker/l10n/l10n.dart';
 import 'package:thesis_checker/models/application_localization.dart';
 
 /// View with theme and language settings
-class SettingsGeneralContent extends StatefulWidget {
+class SettingsGeneralContent extends StatelessWidget {
   const SettingsGeneralContent({super.key});
 
-  @override
-  State<SettingsGeneralContent> createState() =>
-      _SettingsGeneralContentState();
-}
-
-class _SettingsGeneralContentState extends State<SettingsGeneralContent> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -40,31 +34,25 @@ class _SettingsGeneralContentState extends State<SettingsGeneralContent> {
                   image: 'assets/images/sunny.png',
                   label: l10n.themeLight,
                   selected: state.isLight,
-                  onTap: () => setState(() {
-                    context.read<ThemeCubit>().toggleTheme(
-                      ThemeMode.light,
-                    );
-                  }),
+                  onTap: () => context.read<ThemeCubit>().toggleTheme(
+                    ThemeMode.light,
+                  ),
                 ),
                 ClickableButton(
                   image: 'assets/images/moon.png',
                   label: l10n.themeDark,
                   selected: state.isDark,
-                  onTap: () => setState(() {
-                    context.read<ThemeCubit>().toggleTheme(
-                      ThemeMode.dark,
-                    );
-                  }),
+                  onTap: () => context.read<ThemeCubit>().toggleTheme(
+                    ThemeMode.dark,
+                  ),
                 ),
                 ClickableButton(
                   image: 'assets/images/system_icon.png',
                   label: l10n.themeSystem,
                   selected: state.isSystem,
-                  onTap: () => setState(() {
-                    context.read<ThemeCubit>().toggleTheme(
-                      ThemeMode.system,
-                    );
-                  }),
+                  onTap: () => context.read<ThemeCubit>().toggleTheme(
+                    ThemeMode.system,
+                  ),
                 ),
               ],
             );
@@ -90,28 +78,24 @@ class _SettingsGeneralContentState extends State<SettingsGeneralContent> {
                   label: 'Українська',
                   selected: state.selectedLocalization.locale ==
                       const Locale('uk'),
-                  onTap: () => setState(() {
-                    context.read<AppLocalizationBloc>().add(
-                      ChangeAppLocalizationEvent(
-                        selectedLocalization:
-                        ApplicationLocalization.ukrainian,
-                      ),
-                    );
-                  }),
+                  onTap: () => context.read<AppLocalizationBloc>().add(
+                    ChangeAppLocalizationEvent(
+                      selectedLocalization:
+                      ApplicationLocalization.ukrainian,
+                    ),
+                  ),
                 ),
                 ClickableButton(
                   image: 'assets/images/flag_gb.png',
                   label: 'English',
                   selected: state.selectedLocalization.locale ==
                       const Locale('en'),
-                  onTap: () => setState(() {
-                    context.read<AppLocalizationBloc>().add(
-                      ChangeAppLocalizationEvent(
-                        selectedLocalization:
-                        ApplicationLocalization.english,
-                      ),
-                    );
-                  }),
+                  onTap: () => context.read<AppLocalizationBloc>().add(
+                    ChangeAppLocalizationEvent(
+                      selectedLocalization:
+                      ApplicationLocalization.english,
+                    ),
+                  ),
                 ),
               ],
             );

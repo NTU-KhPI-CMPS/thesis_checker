@@ -21,11 +21,22 @@ class CheckSelectionCubit extends Cubit<CheckSelectionState> {
     if (selected) {
       selectedCategories.add(category);
     } else {
-      if (selectedCategories.length == 1) {
-        return;
-      }
       selectedCategories.remove(category);
     }
+
+    _preferences.saveSelectedCheckCategories(selectedCategories);
+    emit(CheckSelectionState(selectedCategories: selectedCategories));
+  }
+
+  void clearChosenCategories() {
+    const selectedCategories = <CheckCategory>{};
+
+    _preferences.saveSelectedCheckCategories(selectedCategories);
+    emit(CheckSelectionState(selectedCategories: selectedCategories));
+  }
+
+  void selectAllCategories() {
+    final selectedCategories = CheckCategory.values.toSet();
 
     _preferences.saveSelectedCheckCategories(selectedCategories);
     emit(CheckSelectionState(selectedCategories: selectedCategories));
