@@ -9,6 +9,7 @@ import 'package:thesis_checker/core/extensions/error_localization_x.dart';
 import 'package:thesis_checker/core/widgets/ButtonWithHoverEffect.dart';
 import 'package:thesis_checker/core/widgets/checkbox_container.dart';
 import 'package:thesis_checker/core/widgets/hint_text.dart';
+import 'package:thesis_checker/features/modal_windows/views/retry_analysis_view.dart';
 import 'package:thesis_checker/features/result/widgets/error_count_badge.dart';
 import 'package:thesis_checker/features/result/widgets/error_detail_card.dart';
 import 'package:thesis_checker/core/widgets/info_card.dart';
@@ -16,7 +17,7 @@ import 'package:thesis_checker/core/widgets/info_text.dart';
 import 'package:thesis_checker/features/result/cubit/result_cubit.dart';
 import 'package:thesis_checker/features/result/cubit/result_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:thesis_checker/features/analysis_options_dialog/analysis_options_dialog.dart';
+import 'package:thesis_checker/features/modal_windows/modal_window.dart';
 import 'package:thesis_checker/l10n/l10n.dart';
 import 'package:thesis_checker/models/analysis_result.dart';
 
@@ -328,10 +329,12 @@ class _ResultViewState extends State<ResultView> {
   void _showAnalysisOptions(BuildContext context, AnalysisResult result) {
     showDialog(
       context: context,
-      builder: (context) => AnalysisOptionsDialog(
-        filePath: result.filePath,
-        fileName: result.fileName,
-      ),
+      builder: (context) => ModalWindow(
+        child: RetryAnalysisView(
+          filePath: result.filePath,
+          fileName: result.fileName,
+        )
+      )
     );
   }
 

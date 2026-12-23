@@ -5,7 +5,9 @@ class InfoCard extends StatelessWidget {
   final List<Widget> children;
   final EdgeInsets padding;
   final BorderRadius borderRadius;
+  final Color? cardBackgroundColor;
   final Color? cardBorderColor;
+  final double minHeightCard;
   final MainAxisAlignment mainAxisAlignment;
   final CrossAxisAlignment crossAxisAlignment;
   final MainAxisSize mainAxisSize;
@@ -13,7 +15,9 @@ class InfoCard extends StatelessWidget {
   const InfoCard({
     super.key,
     required this.children,
+    this.cardBackgroundColor,
     this.cardBorderColor,
+    this.minHeightCard = 60.0,
     this.padding = const EdgeInsets.symmetric(vertical: 14.0, horizontal: 16.0),
     this.borderRadius = const BorderRadius.all(Radius.circular(12.0)),
     this.mainAxisAlignment = MainAxisAlignment.start,
@@ -23,15 +27,15 @@ class InfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final surfaceColor = Theme.of(context).scaffoldBackgroundColor;
+    final surfaceColor = cardBackgroundColor ?? Theme.of(context).scaffoldBackgroundColor;
     final borderColor = cardBorderColor ?? Theme.of(context).dividerColor;
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       curve: Curves.easeInOut,
       padding: padding,
-      constraints: const BoxConstraints(
-        minHeight: 60.0
+      constraints: BoxConstraints(
+        minHeight: minHeightCard
       ),
       decoration: BoxDecoration(
         color: surfaceColor,

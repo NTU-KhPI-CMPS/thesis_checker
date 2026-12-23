@@ -150,6 +150,26 @@
   "@themeSystem": {
     "description": "Мітка для опції системної теми"
   },
+  "settings" : "Налаштування",
+  "@settings" : {
+    "description": "Текст для кнопки, яка відкриває налаштування"
+  },
+  "settingsGeneral": "Загальні",
+  "@settingsGeneral": {
+    "description": "Назва вкладки із загальними налаштуваннями"
+  },
+  "settingsChecks": "Перевірки",
+  "@settingsChecks": {
+    "description": "Назва вкладки з вибором перевірок"
+  },
+  "settingsThemeSection": "Тема",
+  "@settingsThemeSection": {
+    "description": "Назва розділу, який відповідає за перемикання теми"
+  },
+  "settingsLocalizationSection": "Мова",
+  "@settingsLocalizationSection": {
+    "description": "Назва розділу, який відповідає за зміну локалізації"
+  },
   "@@comment_snackbar": "Повідомлення у snackbar",
   "snackbarError": "Виникла помилка: {error}",
   "@snackbarError": {

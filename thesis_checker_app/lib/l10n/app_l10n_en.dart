@@ -126,6 +126,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeSystem => 'System';
 
   @override
+  String get settings => 'Settings';
+
+  @override
+  String get settingsGeneral => 'General';
+
+  @override
+  String get settingsChecks => 'Checks';
+
+  @override
+  String get settingsThemeSection => 'Theme';
+
+  @override
+  String get settingsLocalizationSection => 'Localization';
+
+  @override
   String snackbarError(String error) {
     return 'An error occurred: $error';
   }
