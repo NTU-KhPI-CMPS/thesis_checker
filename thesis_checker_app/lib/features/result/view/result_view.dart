@@ -9,7 +9,7 @@ import 'package:thesis_checker/core/extensions/error_localization_x.dart';
 import 'package:thesis_checker/core/widgets/ButtonWithHoverEffect.dart';
 import 'package:thesis_checker/core/widgets/checkbox_container.dart';
 import 'package:thesis_checker/core/widgets/hint_text.dart';
-import 'package:thesis_checker/features/modal_windows/views/retry_analysis_view.dart';
+import 'package:thesis_checker/features/modal_windows/views/analysis_options_view.dart';
 import 'package:thesis_checker/features/result/widgets/error_count_badge.dart';
 import 'package:thesis_checker/features/result/widgets/error_detail_card.dart';
 import 'package:thesis_checker/core/widgets/info_card.dart';
@@ -330,7 +330,7 @@ class _ResultViewState extends State<ResultView> {
     showDialog(
       context: context,
       builder: (context) => ModalWindow(
-        child: RetryAnalysisView(
+        child: AnalysisOptionsView(
           filePath: result.filePath,
           fileName: result.fileName,
         )

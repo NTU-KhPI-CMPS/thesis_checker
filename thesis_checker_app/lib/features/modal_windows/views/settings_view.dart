@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:thesis_checker/features/modal_windows/widgets/dialog_header.dart';
 import 'package:thesis_checker/features/modal_windows/widgets/setting_parameter_button.dart';
 import 'package:thesis_checker/features/modal_windows/widgets/settings_general_content.dart';
 import 'package:thesis_checker/l10n/app_l10n.dart';
+import 'package:thesis_checker/features/modal_windows/widgets/settings_checks_content.dart';
 
 /// Settings dialog
 class SettingsView extends StatefulWidget {
@@ -12,7 +14,6 @@ class SettingsView extends StatefulWidget {
 }
 
 class _SettingsViewState extends State<SettingsView> {
-  bool _closeButtonIsHovered = false;
   bool isError = false;
 
   String _selectedContent = '_appSettings';
@@ -21,78 +22,14 @@ class _SettingsViewState extends State<SettingsView> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    final textColor = Theme.of(context).textTheme.bodyLarge?.color;
     final borderColor = Theme.of(context).inputDecorationTheme.border?.borderSide.color;
     final surfaceColor = Theme.of(context).scaffoldBackgroundColor;
-
-    final iconButtonStyle = Theme.of(context).iconButtonTheme.style;
-    final defaultStates = <WidgetState>{};
-    final hoverStates = <WidgetState>{WidgetState.hovered};
-
-    final closeButtonBackgroundDefault = iconButtonStyle?.backgroundColor?.resolve(defaultStates);
-    final closeButtonBackgroundHover = iconButtonStyle?.backgroundColor?.resolve(hoverStates);
-    final closeButtonForegroundDefault = iconButtonStyle?.foregroundColor?.resolve(defaultStates);
-    final closeButtonForegroundHover = iconButtonStyle?.foregroundColor?.resolve(hoverStates);
-    final closeButtonSideDefault = iconButtonStyle?.side?.resolve(defaultStates)?.color;
-    final closeButtonSideHover = iconButtonStyle?.side?.resolve(hoverStates)?.color;
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Expanded(
-              child: Text(
-                l10n.settings,
-                style: TextStyle(
-                  fontSize: 18.0,
-                  fontWeight: FontWeight.w600,
-                  fontFamily: 'FunnelSans',
-                  color: textColor,
-                ),
-              ),
-            ),
-            MouseRegion(
-              cursor: SystemMouseCursors.click,
-              onEnter: (_) => setState(() => _closeButtonIsHovered = true),
-              onExit: (_) => setState(() => _closeButtonIsHovered = false),
-              child: GestureDetector(
-                onTap: () => Navigator.of(context).pop(),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 150),
-                  width: 30.0,
-                  height: 30.0,
-                  decoration: BoxDecoration(
-                    color: _closeButtonIsHovered
-                        ? closeButtonBackgroundHover
-                        : closeButtonBackgroundDefault,
-                    border: Border.all(
-                      color: _closeButtonIsHovered
-                          ? closeButtonSideHover!
-                          : closeButtonSideDefault!,
-                    ),
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(8.0),
-                    ),
-                  ),
-                  child: Center(
-                    child: Text(
-                      '✕',
-                      style: TextStyle(
-                        fontSize: 12.0,
-                        color: _closeButtonIsHovered
-                            ? closeButtonForegroundHover
-                            : closeButtonForegroundDefault,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            )
-          ],
-        ),
+        DialogHeader(title: l10n.settings),
         const SizedBox(
           height: 15,
         ),
@@ -143,6 +80,7 @@ class _SettingsViewState extends State<SettingsView> {
         ),
         switch (_selectedContent) {
           '_appSettings' => const SettingsGeneralContent(),
+          '_checks' => const SettingsChecksContent(),
           _ => const SizedBox.shrink(),
         },
       ],
