@@ -10,7 +10,7 @@ if ($Version -notmatch '^\d+\.\d+\.\d+$') {
 
 $RepoUrl = 'https://github.com/NTU-KhPI-CMPS/thesis_checker'
 $BaseUrl = "$RepoUrl/releases/latest/download"
-$VersionedUrl = "$RepoUrl/releases/v$Version/download"
+$VersionedUrl = "$RepoUrl/releases/download/v$Version"
 $App = 'thesis_checker'
 $MsixVersion = "$Version.0"
 
