@@ -10,6 +10,7 @@ if ($Version -notmatch '^\d+\.\d+\.\d+$') {
 
 $RepoUrl = 'https://github.com/NTU-KhPI-CMPS/thesis_checker'
 $BaseUrl = "$RepoUrl/releases/latest/download"
+$VersionedUrl = "$RepoUrl/releases/v$Version/download"
 $App = 'thesis_checker'
 $MsixVersion = "$Version.0"
 
@@ -39,7 +40,7 @@ try {
     $appInstaller = @"
 <?xml version="1.0" encoding="utf-8"?>
 <AppInstaller xmlns="http://schemas.microsoft.com/appx/appinstaller/2018" Version="$MsixVersion" Uri="$BaseUrl/$App.appinstaller">
-  <MainPackage Name="$($id.Name)" Publisher="$publisher" Version="$MsixVersion" ProcessorArchitecture="$($id.ProcessorArchitecture)" Uri="$BaseUrl/$App.msix" />
+  <MainPackage Name="$($id.Name)" Publisher="$publisher" Version="$MsixVersion" ProcessorArchitecture="$($id.ProcessorArchitecture)" Uri="$VersionedUrl/$App.msix" />
   <UpdateSettings>
     <OnLaunch HoursBetweenUpdateChecks="24" ShowPrompt="false" />
     <AutomaticBackgroundTask />
