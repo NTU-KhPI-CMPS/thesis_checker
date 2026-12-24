@@ -9,13 +9,7 @@ class ThemeCubit extends Cubit<ThemeMode> {
   ThemeCubit(this._appPreferences) : super(
       _appPreferences.getApplicationTheme());
 
-  void toggleTheme() {
-    final themeMode = switch (state) {
-      ThemeMode.light => ThemeMode.dark,
-      ThemeMode.dark => ThemeMode.system,
-      ThemeMode.system => ThemeMode.light
-    };
-
+  void toggleTheme(ThemeMode themeMode) {
     emit(themeMode);
 
     _appPreferences.saveApplicationTheme(themeMode);

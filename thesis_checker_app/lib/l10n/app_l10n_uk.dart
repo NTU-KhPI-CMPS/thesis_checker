@@ -133,6 +133,31 @@ class AppLocalizationsUk extends AppLocalizations {
   String get themeSystem => 'Системна';
 
   @override
+  String get settings => 'Налаштування';
+
+  @override
+  String get settingsGeneral => 'Загальні';
+
+  @override
+  String get settingsChecks => 'Перевірки';
+
+  @override
+  String get settingsThemeSection => 'Тема';
+
+  @override
+  String get settingsLocalizationSection => 'Мова';
+
+  @override
+  String get chooseAllChecks => 'Обрати всі перевірки';
+
+  @override
+  String get clearAllChecks => 'Зняти всі перевірки';
+
+  @override
+  String get selectAtLeastOneCheck =>
+      'Оберіть хоча б одну перевірку в налаштуваннях';
+
+  @override
   String snackbarError(String error) {
     return 'Виникла помилка: $error';
   }

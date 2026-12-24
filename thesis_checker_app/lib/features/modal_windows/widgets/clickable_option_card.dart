@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:thesis_checker/features/analysis_options_dialog/widgets/option_checkbox.dart';
+import 'package:thesis_checker/features/modal_windows/widgets/option_checkbox.dart';
 
 /// Clickable option card with hover state and an anchored checkbox.
 class ClickableOptionCard extends StatefulWidget {

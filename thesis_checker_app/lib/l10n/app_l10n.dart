@@ -290,6 +290,54 @@ abstract class AppLocalizations {
   /// **'System'**
   String get themeSystem;
 
+  /// Text for the button that opens the settings
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// Title of the tab with general settings
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get settingsGeneral;
+
+  /// Title of the tab for choosing checks
+  ///
+  /// In en, this message translates to:
+  /// **'Checks'**
+  String get settingsChecks;
+
+  /// Section name used for theme switching
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsThemeSection;
+
+  /// Name of the section responsible for changing the localization
+  ///
+  /// In en, this message translates to:
+  /// **'Localization'**
+  String get settingsLocalizationSection;
+
+  /// Text for the button that marks all checks as selected
+  ///
+  /// In en, this message translates to:
+  /// **'Select all checks'**
+  String get chooseAllChecks;
+
+  /// Text for the button that clears all selected checks
+  ///
+  /// In en, this message translates to:
+  /// **'Deselect all checks'**
+  String get clearAllChecks;
+
+  /// Message shown when no checks are selected
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one check in settings'**
+  String get selectAtLeastOneCheck;
+
   /// Error message shown in a snackbar
   ///
   /// In en, this message translates to:

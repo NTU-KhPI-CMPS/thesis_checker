@@ -12,16 +12,14 @@ sealed class FileEvent extends Equatable {
 final class FileDroppedEvent extends FileEvent {
   final String filePath;
   final String fileName;
-  final List<CheckTypeInfo> selectedChecks;
 
   const FileDroppedEvent({
     required this.filePath,
-    required this.fileName,
-    required this.selectedChecks,
+    required this.fileName
   });
 
   @override
-  List<Object> get props => [filePath, fileName, selectedChecks];
+  List<Object> get props => [filePath, fileName];
 }
 
 /// Event to reset the file state to initial

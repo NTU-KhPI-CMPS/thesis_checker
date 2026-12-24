@@ -9,6 +9,7 @@ import 'package:thesis_checker/data/services/thesis_checker_service.dart';
 import 'package:thesis_checker/features/home/bloc/file_bloc.dart';
 import 'package:thesis_checker/features/loading_analysis/bloc/analysis_bloc.dart';
 import 'package:thesis_checker/features/result/cubit/result_cubit.dart';
+import 'package:thesis_checker/features/modal_windows/cubit/check_selection_cubit.dart';
 
 GetIt getIt = GetIt.instance;
 
@@ -32,6 +33,8 @@ Future<void> setupLocator() async {
   getIt.registerSingleton<ThemeCubit>(ThemeCubit(
       getIt<ApplicationPreferencesRepository>()));
   getIt.registerSingleton<ResultCubit>(ResultCubit());
+  getIt.registerSingleton<CheckSelectionCubit>(CheckSelectionCubit(
+      getIt<ApplicationPreferencesRepository>()));
 
   getIt.registerSingleton<FileBloc>(FileBloc());
   getIt.registerSingleton<AppLocalizationBloc>(AppLocalizationBloc(

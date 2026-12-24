@@ -150,6 +150,38 @@
   "@themeSystem": {
     "description": "Label for the system theme option"
   },
+  "settings": "Settings",
+  "@settings": {
+    "description": "Text for the button that opens the settings"
+  },
+  "settingsGeneral": "General",
+  "@settingsGeneral": {
+    "description": "Title of the tab with general settings"
+  },
+  "settingsChecks": "Checks",
+  "@settingsChecks": {
+    "description": "Title of the tab for choosing checks"
+  },
+  "settingsThemeSection": "Theme",
+  "@settingsThemeSection": {
+     "description": "Section name used for theme switching"
+  },
+  "settingsLocalizationSection": "Localization",
+  "@settingsLocalizationSection": {
+    "description": "Name of the section responsible for changing the localization"
+  },
+  "chooseAllChecks": "Select all checks",
+  "@chooseAllChecks": {
+    "description": "Text for the button that marks all checks as selected"
+  },
+  "clearAllChecks": "Deselect all checks",
+  "@clearAllChecks": {
+    "description": "Text for the button that clears all selected checks"
+  },
+  "selectAtLeastOneCheck": "Select at least one check in settings",
+   "@selectAtLeastOneCheck": {
+     "description": "Message shown when no checks are selected"
+   },
   "@@comment_snackbar": "Snackbar messages",
   "snackbarError": "An error occurred: {error}",
   "@snackbarError": {

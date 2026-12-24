@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:thesis_checker/core/constants/available_check_types.dart';
+import 'package:thesis_checker/models/check_type_info.dart';
 import 'package:thesis_checker/models/application_localization.dart';
 
 /// Manages application settings
@@ -8,12 +10,31 @@ class ApplicationPreferencesRepository {
 
   final String _themeKey = 'theme';
   final String _localizationKey = 'localization';
+  final String _selectedCheckCategoriesKey = 'selected_check_categories';
 
   const ApplicationPreferencesRepository(this._prefs);
 
   Future<void> saveApplicationTheme(ThemeMode theme) async {
     String themeStringValue = _mapThemeModeToString(theme);
     await _prefs.setString(_themeKey, themeStringValue);
+  }
+
+  Future<void> saveSelectedCheckCategories(Set<CheckCategory> categories) async {
+    await _prefs.setStringList(
+      _selectedCheckCategoriesKey,
+      categories.map((category) => category.name).toList(),
+    );
+  }
+
+  Set<CheckCategory> getSelectedCheckCategories() {
+    final saved = _prefs.getStringList(_selectedCheckCategoriesKey);
+    if (saved == null) {
+      return AvailableCheckTypes.checkTypes
+        .map((check) => check.category)
+        .toSet();
+    }
+
+    return saved.map((name) => CheckCategory.values.byName(name)).toSet();
   }
 
   ThemeMode getApplicationTheme() {

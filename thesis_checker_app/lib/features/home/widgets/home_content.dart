@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:file_saver/file_saver.dart';
 import 'package:thesis_checker/core/constants/available_check_types.dart';
 import 'package:thesis_checker/core/extensions/check_type_localization_x.dart';
-import 'package:thesis_checker/core/widgets/ButtonWithHoverEffect.dart';
+import 'package:thesis_checker/core/widgets/button_with_hover_effect.dart';
 import 'package:thesis_checker/core/widgets/info_card.dart';
 import 'package:thesis_checker/core/widgets/info_text.dart';
 import 'package:thesis_checker/features/home/widgets/upload_zone.dart';

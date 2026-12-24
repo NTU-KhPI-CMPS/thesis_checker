@@ -6,6 +6,7 @@ import 'package:thesis_checker/core/theme/theme_cubit.dart';
 import 'package:thesis_checker/features/home/bloc/file_bloc.dart';
 import 'package:thesis_checker/features/loading_analysis/bloc/analysis_bloc.dart';
 import 'package:thesis_checker/features/result/cubit/result_cubit.dart';
+import 'package:thesis_checker/features/modal_windows/cubit/check_selection_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Top-level app widget that injects global dependencies.
@@ -30,6 +31,9 @@ class App extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => getIt<AnalysisBloc>()
+        ),
+        BlocProvider(
+          create: (_) => getIt<CheckSelectionCubit>(),
         ),
       ],
       child: const AppView(),

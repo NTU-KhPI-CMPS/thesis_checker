@@ -150,6 +150,38 @@
   "@themeSystem": {
     "description": "Мітка для опції системної теми"
   },
+  "settings" : "Налаштування",
+  "@settings" : {
+    "description": "Текст для кнопки, яка відкриває налаштування"
+  },
+  "settingsGeneral": "Загальні",
+  "@settingsGeneral": {
+    "description": "Назва вкладки із загальними налаштуваннями"
+  },
+  "settingsChecks": "Перевірки",
+  "@settingsChecks": {
+    "description": "Назва вкладки з вибором перевірок"
+  },
+  "settingsThemeSection": "Тема",
+  "@settingsThemeSection": {
+    "description": "Назва розділу, який відповідає за перемикання теми"
+  },
+  "settingsLocalizationSection": "Мова",
+  "@settingsLocalizationSection": {
+    "description": "Назва розділу, який відповідає за зміну локалізації"
+  },
+  "chooseAllChecks" : "Обрати всі перевірки",
+  "@chooseAllChecks" : {
+    "description" : "Текст для кнопки, яка позначає всі перевірки обраними"
+  },
+  "clearAllChecks": "Зняти всі перевірки",
+  "@clearAllChecks": {
+    "description": "Текст для кнопки, яка знімає позначку з усіх перевірок"
+  },
+  "selectAtLeastOneCheck": "Оберіть хоча б одну перевірку в налаштуваннях",
+   "@selectAtLeastOneCheck": {
+     "description": "Повідомлення, коли не обрано жодної перевірки"
+   },
   "@@comment_snackbar": "Повідомлення у snackbar",
   "snackbarError": "Виникла помилка: {error}",
   "@snackbarError": {
